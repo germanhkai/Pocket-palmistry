@@ -1,6 +1,6 @@
 import { I18N, loadSavedLang, saveLang, getText, pickLang } from './i18n.js';
 import { ARCHETYPES, deriveReportFromMetrics } from './rules-engine.js';
-import { analyzeImageLocally } from './canvas-metrics.js';
+import { analyzeImageLocally, sampleMountScoresFromCanvas, applyMountScores } from './canvas-metrics.js';
 import { detectHandLandmarks } from './mediapipe-landmarks.js';
 import { rectifyPalmPerspective } from './perspective-rectification.js';
 import { buildPalmSvg } from './svg-overlay.js';
@@ -32,6 +32,7 @@ const state = {
   handLandmarks: null, // Phase B result (21 points); null in demo/fallback
   rectifiedPhotoDataUrl: null, // Phase C warped palm image; null = original photo
   rectifiedLandmarks: null, // Phase C landmarks in rectified-image coords
+  mountScoreSource: null, // Phase D: 'rectified-sampling' or null = demo scores
   openAnat: new Set([0]),
   openGuide: new Set([0]),
   selectedMarkId: 'triangle'
@@ -277,6 +278,7 @@ function handleFileSelected(file) {
       state.handLandmarks = null;
       state.rectifiedPhotoDataUrl = null;
       state.rectifiedLandmarks = null;
+      state.mountScoreSource = null;
       startScanning();
       // Phase B: local landmark detection runs alongside scanning and never
       // blocks or alters the report. Failure silently keeps Canvas mode.
@@ -298,10 +300,18 @@ function handleFileSelected(file) {
             try {
               state.rectifiedPhotoDataUrl = rect.canvas.toDataURL('image/jpeg', 0.92);
               state.rectifiedLandmarks = rect.landmarks;
+              // Phase D: sample mount regions on the rectified image so
+              // 1-5 scores follow the photo. Failure silently keeps the
+              // archetype demo scores; wording is never changed.
+              const sampled = sampleMountScoresFromCanvas(rect.canvas, rect.landmarks);
+              const applied = sampled && state.currentReport &&
+                applyMountScores(state.currentReport, sampled.scores);
+              if (applied) state.mountScoreSource = sampled.source;
               if (state.currentReport && state.sourceType === 'photo') {
-                renderAnnotatedOverlay();
+                if (applied) renderReport();
+                else renderAnnotatedOverlay();
               }
-            } catch (e) { /* keep original photo */ }
+            } catch (e) { /* keep original photo + demo scores */ }
           });
         }
       });
@@ -325,6 +335,7 @@ $('#btn-try-demo').addEventListener('click', () => {
   state.handLandmarks = null;
   state.rectifiedPhotoDataUrl = null;
   state.rectifiedLandmarks = null;
+  state.mountScoreSource = null;
   startScanning();
 });
 

@@ -1,6 +1,31 @@
 // =========================================================================
 // SVG PALM GENERATOR (with Quadrangle & Great Triangle Layer!)
 // =========================================================================
+
+/**
+ * Phase C/D shared mount anchors: normalized coords in the rectified
+ * image for the six scored mounts, interpolated from the mapped
+ * landmarks toward the wrist. Phase D sampling (canvas-metrics.js)
+ * imports this so sampled regions sit exactly under the SVG marks.
+ * Returns null for missing/invalid landmarks.
+ */
+export function mountAnchorPoints(landmarks) {
+  if (!Array.isArray(landmarks) || landmarks.length !== 21 ||
+      !landmarks.every(p => p && Number.isFinite(p.x) && Number.isFinite(p.y))) {
+    return null;
+  }
+  const lerp = (a, b, f) => ({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f });
+  const lm = landmarks;
+  return [
+    { key: 'jupiter', ...lerp(lm[5], lm[0], 0.16) },
+    { key: 'saturn', ...lerp(lm[9], lm[0], 0.14) },
+    { key: 'sun', ...lerp(lm[13], lm[0], 0.14) },
+    { key: 'mercury', ...lerp(lm[17], lm[0], 0.18) },
+    { key: 'venus', ...lerp(lm[2], lm[0], 0.25) },
+    { key: 'moon', ...lerp(lm[17], lm[0], 0.72) }
+  ];
+}
+
 export function buildPalmSvg({ mode = 'report', report, layers = { major: true, mounts: true, quad: true, special: true }, showBaseHand = true, t, lang = 'zh', landmarks = null }) {
   // Phase C: when rectified landmarks are supplied (normalized coords in
   // the rectified image, which shares this 260x320 space), anchor mount /
@@ -30,14 +55,11 @@ export function buildPalmSvg({ mode = 'report', report, layers = { major: true, 
     </g>
   ` : '';
 
-  const mountCoords = lm ? [
-    { key: 'jupiter', ...lerpPt(lm[5], lm[0], 0.16) },
-    { key: 'saturn', ...lerpPt(lm[9], lm[0], 0.14) },
-    { key: 'sun', ...lerpPt(lm[13], lm[0], 0.14) },
-    { key: 'mercury', ...lerpPt(lm[17], lm[0], 0.18) },
-    { key: 'venus', ...lerpPt(lm[2], lm[0], 0.25) },
-    { key: 'moon', ...lerpPt(lm[17], lm[0], 0.72) }
-  ] : [
+  const mountCoords = lm ? mountAnchorPoints(landmarks).map(m => ({
+    key: m.key,
+    x: Math.min(248, Math.max(12, m.x * 260)),
+    y: Math.min(308, Math.max(12, m.y * 320))
+  })) : [
     { key: 'jupiter', x: 102, y: 148 },
     { key: 'saturn', x: 126, y: 142 },
     { key: 'sun', x: 150, y: 146 },
