@@ -230,7 +230,7 @@ export const I18N = {
 };
 
 // SVG Glyphs for the 9 Classic Markings
-const MARKING_GLYPHS = {
+export const MARKING_GLYPHS = {
   star: `<svg class="m-glyph" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="14" y1="4" x2="14" y2="24"/><line x1="5" y1="9" x2="23" y2="19"/><line x1="23" y1="9" x2="5" y2="19"/></svg>`,
   island: `<svg class="m-glyph" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="14" x2="7" y2="14"/><ellipse cx="14" cy="14" rx="7" ry="4.5"/><line x1="21" y1="14" x2="25" y2="14"/></svg>`,
   spot: `<svg class="m-glyph" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="3.5" fill="currentColor"/><circle cx="14" cy="14" r="8" stroke-dasharray="2 3"/></svg>`,

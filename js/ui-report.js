@@ -1,8 +1,9 @@
 // =========================================================================
 // UI REPORT RENDERER, FILTER TABS & SINGLE-LANGUAGE EXPORT
 // =========================================================================
+import { MARKING_GLYPHS } from './i18n.js';
 
-export function createReportUI({ state, $, $$, T, L, cautionHtml, showToast, buildPalmSvg }) {
+export function createReportUI({ state, $, $$, T, L, cautionHtml, showToast, buildPalmSvg, syncHandUI }) {
   // =========================================================================
   // SCREEN 3: RENDER REPORT
   // =========================================================================
@@ -26,11 +27,11 @@ export function createReportUI({ state, $, $$, T, L, cautionHtml, showToast, bui
       photoEl.src = state.photoDataUrl;
       photoEl.classList.remove('hidden');
       wrap.classList.remove('flipped');
-      wrap.innerHTML = buildPalmSvg({ mode: 'report', report, layers: state.layers, showBaseHand: false, t: T() });
+      wrap.innerHTML = buildPalmSvg({ mode: 'report', report, layers: state.layers, showBaseHand: false, t: T(), lang: state.lang });
     } else {
       photoEl.classList.add('hidden');
       wrap.classList.toggle('flipped', !isLeft);
-      wrap.innerHTML = buildPalmSvg({ mode: 'report', report, layers: state.layers, showBaseHand: true, t: T() });
+      wrap.innerHTML = buildPalmSvg({ mode: 'report', report, layers: state.layers, showBaseHand: true, t: T(), lang: state.lang });
     }
 
     wrap.querySelectorAll('[data-info]').forEach(el => {

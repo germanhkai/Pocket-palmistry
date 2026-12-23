@@ -1,7 +1,7 @@
 // =========================================================================
 // SVG PALM GENERATOR (with Quadrangle & Great Triangle Layer!)
 // =========================================================================
-export function buildPalmSvg({ mode = 'report', report, layers = { major: true, mounts: true, quad: true, special: true }, showBaseHand = true, t }) {
+export function buildPalmSvg({ mode = 'report', report, layers = { major: true, mounts: true, quad: true, special: true }, showBaseHand = true, t, lang = 'zh' }) {
   const hasSimian = report && report.special.find(s => s.key === 'simian')?.status === 'present';
   const hasTriple = report && report.special.find(s => s.key === 'triple')?.status === 'present';
   const hasPhoenix = report && report.special.find(s => s.key === 'phoenix')?.status === 'present';
@@ -36,7 +36,7 @@ export function buildPalmSvg({ mode = 'report', report, layers = { major: true, 
     return `
       <g class="svg-interactive" data-info="${info}" style="cursor:pointer;">
         <circle cx="${m.x}" cy="${m.y}" r="${r}" fill="rgba(194,155,82,0.28)" stroke="#C29B52" stroke-width="1.4" />
-        <text class="svg-label" x="${m.x}" y="${m.y + 3.5}" text-anchor="middle" font-size="${state.lang === 'zh' ? '10.5' : '8.8'}" font-weight="700" fill="#6E521C">${t.mountLabels[m.key]}</text>
+        <text class="svg-label" x="${m.x}" y="${m.y + 3.5}" text-anchor="middle" font-size="${lang === 'zh' ? '10.5' : '8.8'}" font-weight="700" fill="#6E521C">${t.mountLabels[m.key]}</text>
       </g>
     `;
   }).join('') : '';

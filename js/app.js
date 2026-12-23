@@ -69,7 +69,7 @@ const {
   applyTabFilter,
   buildCopyText,
   copyTextFallback
-} = createReportUI({ state, $, $$, T, L, cautionHtml, showToast, buildPalmSvg });
+} = createReportUI({ state, $, $$, T, L, cautionHtml, showToast, buildPalmSvg, syncHandUI });
 
 // =========================================================================
 // LANGUAGE SWITCH (Pure Single Language, Zero Reset)
@@ -313,12 +313,12 @@ function startScanning() {
     scanPhoto.src = state.photoDataUrl;
     scanPhoto.classList.remove('hidden');
     scanWrap.classList.remove('flipped');
-    scanWrap.innerHTML = buildPalmSvg({ mode: 'scan', report, layers: { major: true, mounts: false, quad: true, special: false }, showBaseHand: false, t: T() });
+    scanWrap.innerHTML = buildPalmSvg({ mode: 'scan', report, layers: { major: true, mounts: false, quad: true, special: false }, showBaseHand: false, t: T(), lang: state.lang });
     $('#scan-source-label').textContent = t.scanSourcePhoto;
   } else {
     scanPhoto.classList.add('hidden');
     scanWrap.classList.toggle('flipped', !isLeft);
-    scanWrap.innerHTML = buildPalmSvg({ mode: 'scan', report, layers: { major: true, mounts: true, quad: true, special: true }, showBaseHand: true, t: T() });
+    scanWrap.innerHTML = buildPalmSvg({ mode: 'scan', report, layers: { major: true, mounts: true, quad: true, special: true }, showBaseHand: true, t: T(), lang: state.lang });
     $('#scan-source-label').textContent = t.scanSourceDemo(L(report.title));
   }
 
