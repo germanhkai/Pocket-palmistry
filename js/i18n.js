@@ -105,6 +105,7 @@ export const I18N = {
     btnCopy: '複製完整報告', btnAgain: '重新分析',
     toastCopied: '已複製完整報告', toastCopyFail: '複製失敗，請手動選取', toastImgFail: '無法讀取相片，請重試',
     toastHandLeft: '已切換：左手先天潛質', toastHandRight: '已切換：右手後天現況', toastLang: '已切換為繁體中文',
+    toastHandMismatch: '溫馨提示：相片偵測似係另一隻手，請確認所選手掌；報告會照你所選繼續。',
     mountLabels: { jupiter: '木', saturn: '土', sun: '日', mercury: '水', venus: '金', moon: '月' },
     mountNames: { jupiter: '木星丘', saturn: '土星丘', sun: '太陽丘', mercury: '水星丘', venus: '金星丘', moon: '月丘' },
     lineTags: {
@@ -217,6 +218,7 @@ export const I18N = {
     btnCopy: 'Copy Full Report', btnAgain: 'Scan Again',
     toastCopied: 'Full report copied', toastCopyFail: 'Copy failed — please select manually', toastImgFail: 'Could not read image',
     toastHandLeft: 'Switched to Left (Innate)', toastHandRight: 'Switched to Right (Acquired)', toastLang: 'Switched to English',
+    toastHandMismatch: 'Gentle Reminder: the photo looks like the other hand — please check your selection; the report will continue as selected.',
     mountLabels: { jupiter: 'Ju', saturn: 'Sa', sun: 'Su', mercury: 'Me', venus: 'Ve', moon: 'Mo' },
     mountNames: { jupiter: 'Jupiter Mount', saturn: 'Saturn Mount', sun: 'Sun Mount', mercury: 'Mercury Mount', venus: 'Venus Mount', moon: 'Moon Mount' },
     lineTags: {
