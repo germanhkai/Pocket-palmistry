@@ -6,8 +6,6 @@ import { rectifyPalmPerspective } from './perspective-rectification.js';
 import { buildPalmSvg } from './svg-overlay.js';
 import { createReportUI } from './ui-report.js';
 
-// Phase C hook retained for clean future integration (no-op until Phase C)
-void rectifyPalmPerspective;
 
 // =========================================================================
 // STATE
@@ -31,7 +29,9 @@ const state = {
   activeTab: 'all',
   scanTimer: null,
   currentReport: null,
-  handLandmarks: null, // Phase B result (21 points) kept for Phase C; null in demo/fallback
+  handLandmarks: null, // Phase B result (21 points); null in demo/fallback
+  rectifiedPhotoDataUrl: null, // Phase C warped palm image; null = original photo
+  rectifiedLandmarks: null, // Phase C landmarks in rectified-image coords
   openAnat: new Set([0]),
   openGuide: new Set([0]),
   selectedMarkId: 'triangle'
@@ -275,6 +275,8 @@ function handleFileSelected(file) {
       state.currentReport = deriveReportFromMetrics(metrics);
       state.selectedMarkId = 'triangle';
       state.handLandmarks = null;
+      state.rectifiedPhotoDataUrl = null;
+      state.rectifiedLandmarks = null;
       startScanning();
       // Phase B: local landmark detection runs alongside scanning and never
       // blocks or alters the report. Failure silently keeps Canvas mode.
@@ -287,6 +289,20 @@ function handleFileSelected(file) {
           (result.handednessScore === null || result.handednessScore >= 0.7)
         ) {
           showToast(T().toastHandMismatch);
+        }
+        // Phase C: warp the palm into canonical overlay space in the
+        // background. Failure is a silent no-op (original photo kept).
+        if (result.detected && state.photoDataUrl === dataUrl) {
+          rectifyPalmPerspective(img, result.landmarks).then((rect) => {
+            if (!rect.rectified || state.photoDataUrl !== dataUrl) return;
+            try {
+              state.rectifiedPhotoDataUrl = rect.canvas.toDataURL('image/jpeg', 0.92);
+              state.rectifiedLandmarks = rect.landmarks;
+              if (state.currentReport && state.sourceType === 'photo') {
+                renderAnnotatedOverlay();
+              }
+            } catch (e) { /* keep original photo */ }
+          });
         }
       });
     };
@@ -307,6 +323,8 @@ $('#btn-try-demo').addEventListener('click', () => {
   state.currentReport = JSON.parse(JSON.stringify(ARCHETYPES[state.demoKey]));
   state.selectedMarkId = 'triangle';
   state.handLandmarks = null;
+  state.rectifiedPhotoDataUrl = null;
+  state.rectifiedLandmarks = null;
   startScanning();
 });
 

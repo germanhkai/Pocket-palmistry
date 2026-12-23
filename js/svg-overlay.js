@@ -1,7 +1,17 @@
 // =========================================================================
 // SVG PALM GENERATOR (with Quadrangle & Great Triangle Layer!)
 // =========================================================================
-export function buildPalmSvg({ mode = 'report', report, layers = { major: true, mounts: true, quad: true, special: true }, showBaseHand = true, t, lang = 'zh' }) {
+export function buildPalmSvg({ mode = 'report', report, layers = { major: true, mounts: true, quad: true, special: true }, showBaseHand = true, t, lang = 'zh', landmarks = null }) {
+  // Phase C: when rectified landmarks are supplied (normalized coords in
+  // the rectified image, which shares this 260x320 space), anchor mount /
+  // quadrangle / triangle marks to the real palm. Without them the
+  // schematic coordinates below are used unchanged (fallback).
+  const lm = Array.isArray(landmarks) && landmarks.length === 21 &&
+    landmarks.every(p => p && Number.isFinite(p.x) && Number.isFinite(p.y))
+    ? landmarks.map(p => ({ x: Math.min(248, Math.max(12, p.x * 260)), y: Math.min(308, Math.max(12, p.y * 320)) }))
+    : null;
+  const lerpPt = (a, b, f) => ({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f });
+  const ptStr = (pts) => pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
   const hasSimian = report && report.special.find(s => s.key === 'simian')?.status === 'present';
   const hasTriple = report && report.special.find(s => s.key === 'triple')?.status === 'present';
   const hasPhoenix = report && report.special.find(s => s.key === 'phoenix')?.status === 'present';
@@ -13,14 +23,21 @@ export function buildPalmSvg({ mode = 'report', report, layers = { major: true, 
   // Quadrangle & Great Triangle highlights
   const quadMarkup = layers.quad ? `
     <g>
-      <polygon points="98,154 168,171 163,212 96,184" fill="rgba(194,155,82,0.18)" stroke="#8F6D2C" stroke-width="1.2" stroke-dasharray="3 2"
+      <polygon points="${lm ? ptStr([lerpPt(lm[5], lm[0], 0.18), lerpPt(lm[17], lm[0], 0.18), lerpPt(lm[17], lm[0], 0.55), lerpPt(lm[5], lm[0], 0.55)]) : '98,154 168,171 163,212 96,184'}" fill="rgba(194,155,82,0.18)" stroke="#8F6D2C" stroke-width="1.2" stroke-dasharray="3 2"
         style="cursor:pointer;" data-info="${t.lineTags.quad}" />
-      <polygon points="103,186 128,196 124,244" fill="rgba(62,107,91,0.18)" stroke="#3E6B5B" stroke-width="1.2" stroke-dasharray="3 2"
+      <polygon points="${lm ? ptStr([lerpPt(lm[5], lm[0], 0.35), lerpPt(lm[9], lm[0], 0.45), lerpPt(lm[9], lm[0], 0.85)]) : '103,186 128,196 124,244'}" fill="rgba(62,107,91,0.18)" stroke="#3E6B5B" stroke-width="1.2" stroke-dasharray="3 2"
         style="cursor:pointer;" data-info="${t.lineTags.tri}" />
     </g>
   ` : '';
 
-  const mountCoords = [
+  const mountCoords = lm ? [
+    { key: 'jupiter', ...lerpPt(lm[5], lm[0], 0.16) },
+    { key: 'saturn', ...lerpPt(lm[9], lm[0], 0.14) },
+    { key: 'sun', ...lerpPt(lm[13], lm[0], 0.14) },
+    { key: 'mercury', ...lerpPt(lm[17], lm[0], 0.18) },
+    { key: 'venus', ...lerpPt(lm[2], lm[0], 0.25) },
+    { key: 'moon', ...lerpPt(lm[17], lm[0], 0.72) }
+  ] : [
     { key: 'jupiter', x: 102, y: 148 },
     { key: 'saturn', x: 126, y: 142 },
     { key: 'sun', x: 150, y: 146 },

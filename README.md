@@ -1,6 +1,6 @@
-# Pocket Palmistry (傳統中式掌相 AI 分析) — Phase B Modular Web App
+# Pocket Palmistry (傳統中式掌相 AI 分析) — Phase C Modular Web App
 
-100% browser-local, zero-cost, privacy-first traditional Chinese palmistry web app modularized into native ES Modules (Phase A), with MediaPipe hand-landmark detection (Phase B).
+100% browser-local, zero-cost, privacy-first traditional Chinese palmistry web app modularized into native ES Modules (Phase A), with MediaPipe hand-landmark detection (Phase B) and palm perspective rectification (Phase C).
 
 ## Structure
 
@@ -9,8 +9,8 @@
 - `js/i18n.js` — Single-language dictionary (`zh-Hant` default / `en` toggle), persisted in `localStorage` under `palmistry_lang`
 - `js/rules-engine.js` — Classic + modern archetypes (`earth`, `wood`, `fire`), metrics-to-report engine, strict visibility filtering
 - `js/canvas-metrics.js` — 100% local HTML5 Canvas image analysis (brightness, contrast, saturation, aspect ratio, edge density, warmth, average color)
-- `js/mediapipe-landmarks.js` — Phase B MediaPipe HandLandmarker: 21-point landmarks + handedness, lazy-loaded from CDN (first photo use, browser-cached), local inference only, graceful fallback to Canvas metrics offline/on failure; coordinates kept in state for Phase C, report content unchanged
-- `js/perspective-rectification.js` — Phase C stub for palm perspective rectification (`yeonsumia/palmistry`)
+- `js/mediapipe-landmarks.js` — Phase B MediaPipe HandLandmarker: 21-point landmarks + handedness, lazy-loaded from CDN (first photo use, browser-cached), local inference only, graceful fallback to Canvas metrics offline/on failure; coordinates kept in state for Phase C rectification, report content unchanged
+- `js/perspective-rectification.js` — Phase C palm ROI crop + homography rectification from Phase B landmarks (local Canvas only, no extra library); warps the palm into canonical SVG overlay space and anchors mount/quadrangle marks to mapped landmarks; missing/degenerate landmarks fall back silently to the original photo + schematic coordinates
 - `js/svg-overlay.js` — 4-layer interactive SVG palm overlay (Major Lines, Mounts, Quadrangle/Triangle, Special/Secondary Lines)
 - `js/ui-report.js` — Report card renderer, empty-tab auto-hiding, single-language clipboard export
 - `js/app.js` — State management, event bindings, scanning flow, and module wiring

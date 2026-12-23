@@ -24,10 +24,12 @@ export function createReportUI({ state, $, $$, T, L, cautionHtml, showToast, bui
     const photoEl = $('#report-photo-img');
 
     if (state.sourceType === 'photo' && state.photoDataUrl) {
-      photoEl.src = state.photoDataUrl;
+      // Phase C: prefer the rectified palm image + landmark-anchored marks;
+      // fall back to the original photo + schematic coordinates.
+      photoEl.src = state.rectifiedPhotoDataUrl || state.photoDataUrl;
       photoEl.classList.remove('hidden');
       wrap.classList.remove('flipped');
-      wrap.innerHTML = buildPalmSvg({ mode: 'report', report, layers: state.layers, showBaseHand: false, t: T(), lang: state.lang });
+      wrap.innerHTML = buildPalmSvg({ mode: 'report', report, layers: state.layers, showBaseHand: false, t: T(), lang: state.lang, landmarks: state.rectifiedLandmarks || null });
     } else {
       photoEl.classList.add('hidden');
       wrap.classList.toggle('flipped', !isLeft);
