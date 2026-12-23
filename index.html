@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>傳統中式掌相 AI 分析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Header with One-Tap Language Toggle -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="seal-mark" aria-hidden="true">掌<br />相</div>
+        <div class="brand-text">
+          <div class="brand-title" id="ui-brand-title">傳統中式掌相 AI 分析</div>
+          <div class="brand-sub" id="ui-brand-sub">🔒 本地處理，相片不會上傳</div>
+        </div>
+      </div>
+
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" class="lang-opt active" id="lang-zh" data-lang="zh" aria-pressed="true">繁中</button>
+        <button type="button" class="lang-opt" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         SCREEN 1: HOME / CAPTURE
+    =========================================== -->
+    <main id="screen-home" class="screen active">
+      <div class="disclaimer-bar" role="note">
+        <span aria-hidden="true">✦</span>
+        <span id="ui-disclaimer-home">僅供娛樂參考</span>
+      </div>
+
+      <section class="card card-ornament">
+        <div class="section-eyebrow" id="ui-step1-eye">步驟一</div>
+        <h2 class="section-title" id="ui-step1-title">選擇分析手掌</h2>
+        <p class="section-sub" id="ui-step1-sub">先決定要觀測先天潛質或後天現況。</p>
+
+        <div class="hand-toggle" role="group" aria-label="Hand Selection">
+          <button type="button" class="hand-btn active" data-hand="left" id="btn-hand-left" aria-pressed="true">
+            <span class="main" id="ui-hand-left-main">非慣用手／左手</span>
+            <span class="sub" id="ui-hand-left-sub">先天潛質</span>
+          </button>
+          <button type="button" class="hand-btn" data-hand="right" id="btn-hand-right" aria-pressed="false">
+            <span class="main" id="ui-hand-right-main">慣用手／右手</span>
+            <span class="sub" id="ui-hand-right-sub">後天現況</span>
+          </button>
+        </div>
+        <div class="hand-hint" id="ui-hand-hint">左撇子可對調；傳統亦有男左女右說法。</div>
+      </section>
+
+      <section class="card">
+        <div class="palm-stage">
+          <span class="corner-guide cg-tl"></span>
+          <span class="corner-guide cg-tr"></span>
+          <span class="corner-guide cg-bl"></span>
+          <span class="corner-guide cg-br"></span>
+          <div class="palm-svg-wrap" id="home-palm-wrap">
+            <svg viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Palm alignment guide">
+              <path d="M98 292 C78 274 68 242 66 206 C64 192 50 174 36 154 C27 141 32 128 45 129 C55 130 66 144 74 157 L74 102 C74 88 89 88 91 102 L93 144 L97 66 C98 51 114 51 115 66 L116 135 L125 52 C126 36 143 36 144 52 L144 134 L154 68 C156 54 172 56 171 70 L165 148 L178 106 C183 93 197 98 193 112 L179 180 C176 218 168 258 148 292 Z"
+                fill="rgba(255, 253, 248, 0.72)" stroke="#B23A2E" stroke-width="2" stroke-dasharray="6 4" />
+              <line x1="128" y1="62" x2="122" y2="282" stroke="#C29B52" stroke-width="1" stroke-dasharray="3 5" opacity="0.55" />
+              <line x1="66" y1="184" x2="180" y2="184" stroke="#C29B52" stroke-width="1" stroke-dasharray="3 5" opacity="0.55" />
+              <path d="M88 182 C110 198 122 228 118 270" stroke="#C29B52" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
+              <path d="M88 180 C114 185 138 198 162 214" stroke="#C29B52" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
+              <path d="M170 172 C145 162 122 158 98 148" stroke="#C29B52" stroke-width="1.3" stroke-linecap="round" opacity="0.45" />
+            </svg>
+          </div>
+          <div class="palm-guide-caption" id="home-guide-caption">左手先天 · 對準掌心</div>
+        </div>
+
+        <div class="tips-row">
+          <div class="tip-item" id="ui-tip-1">☀ 光線柔和</div>
+          <div class="tip-item" id="ui-tip-2">✋ 掌心平展</div>
+          <div class="tip-item" id="ui-tip-3">◻ 背景純淨</div>
+        </div>
+
+        <div class="btn-stack">
+          <button type="button" class="btn btn-primary" id="btn-take-photo">
+            <span aria-hidden="true">📷</span>
+            <span id="ui-btn-camera">開啟鏡頭拍照</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-upload-photo">
+            <span aria-hidden="true">🖼</span>
+            <span id="ui-btn-upload">從相簿上載</span>
+          </button>
+          <input type="file" accept="image/*" capture="environment" id="input-camera" class="hidden-input" />
+          <input type="file" accept="image/*" id="input-upload" class="hidden-input" />
+        </div>
+
+        <div class="demo-divider" id="ui-demo-divider">或選擇示範手型即時體驗</div>
+
+        <div class="demo-grid" role="radiogroup" aria-label="Demo hand archetypes">
+          <button type="button" class="demo-chip selected" data-demo="earth" aria-checked="true">
+            <span class="elem-badge" style="background: #9E7437;" id="dc-earth-badge">土</span>
+            <span class="d-title" id="dc-earth-title">土型手</span>
+            <span class="d-sub" id="dc-earth-sub">穩健型</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo="wood" aria-checked="false">
+            <span class="elem-badge" style="background: #3E6B5B;" id="dc-wood-badge">木</span>
+            <span class="d-title" id="dc-wood-title">木型手</span>
+            <span class="d-sub" id="dc-wood-sub">文雅型</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo="fire" aria-checked="false">
+            <span class="elem-badge" style="background: #B23A2E;" id="dc-fire-badge">火</span>
+            <span class="d-title" id="dc-fire-title">火型手</span>
+            <span class="d-sub" id="dc-fire-sub">行動型</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-ghost" style="width: 100%;" id="btn-try-demo">
+          <span aria-hidden="true">✦</span>
+          <span id="ui-btn-demo">用示範手掌試玩</span>
+        </button>
+      </section>
+
+      <div class="privacy-banner">
+        <span aria-hidden="true">🔒</span>
+        <span id="ui-privacy-banner">相片僅在裝置本地處理，不會上傳</span>
+      </div>
+      <div class="home-book-ref" id="ui-home-book-ref"></div>
+    </main>
+
+    <!-- ==========================================
+         SCREEN 2: SCANNING
+    =========================================== -->
+    <section id="screen-scan" class="screen">
+      <section class="card card-ornament">
+        <div class="section-eyebrow" id="ui-scan-eye">本地演算</div>
+        <h2 class="section-title" id="ui-scan-title">正在掃描手掌…</h2>
+        <p class="section-sub" id="scan-source-label"></p>
+
+        <div class="scan-stage">
+          <img id="scan-photo-img" class="scan-photo hidden" alt="Palm preview" />
+          <div class="scan-beam" aria-hidden="true"></div>
+          <div class="scan-svg-overlay" id="scan-svg-wrap"></div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scan-progressbar">
+          <div class="progress-fill" id="scan-progress-fill"></div>
+        </div>
+
+        <div class="scan-steps">
+          <div class="scan-step" id="step-1">
+            <span class="step-dot">1</span>
+            <span id="ui-step-text-1">偵測手型比例與光影氣色…</span>
+          </div>
+          <div class="scan-step" id="step-2">
+            <span class="step-dot">2</span>
+            <span id="ui-step-text-2">判讀方庭、三角庭與八丘偏倚…</span>
+          </div>
+          <div class="scan-step" id="step-3">
+            <span class="step-dot">3</span>
+            <span id="ui-step-text-3">彙整進階輔紋與九大記號…</span>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-mini"><span class="m-lbl" id="ml-b1">亮度</span><span class="m-val" id="m-bright">--</span></div>
+          <div class="metric-mini"><span class="m-lbl" id="ml-c1">對比</span><span class="m-val" id="m-contrast">--</span></div>
+          <div class="metric-mini"><span class="m-lbl" id="ml-s1">飽和</span><span class="m-val" id="m-sat">--</span></div>
+          <div class="metric-mini"><span class="m-lbl" id="ml-r1">比例</span><span class="m-val" id="m-ratio">--</span></div>
+          <div class="metric-mini"><span class="m-lbl" id="ml-e1">紋理</span><span class="m-val" id="m-edge">--</span></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==========================================
+         SCREEN 3: DEEP REPORT
+    =========================================== -->
+    <section id="screen-report" class="screen">
+      <div class="disclaimer-bar" role="note">
+        <span aria-hidden="true">✦</span>
+        <span id="ui-disclaimer-report">僅供娛樂參考</span>
+      </div>
+
+      <!-- Hero Summary + Live Innate/Acquired Switch -->
+      <section class="card report-hero">
+        <div class="hero-top">
+          <div class="hero-seal" id="report-hero-seal" style="background:#9E7437;">土</div>
+          <div class="hero-meta">
+            <div class="hero-hand-pill" id="report-hand-pill"></div>
+            <h1 class="hero-title" id="report-title"></h1>
+            <p class="hero-subtitle" id="report-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="hand-toggle" role="group" aria-label="Switch Report Perspective">
+          <button type="button" class="hand-btn active" id="rpt-hand-left" aria-pressed="true" style="min-height:44px;padding:7px 6px;">
+            <span class="main" style="font-size:12.5px;" id="ui-rpt-left-main">左手・先天潛質</span>
+          </button>
+          <button type="button" class="hand-btn" id="rpt-hand-right" aria-pressed="false" style="min-height:44px;padding:7px 6px;">
+            <span class="main" style="font-size:12.5px;" id="ui-rpt-right-main">右手・後天現況</span>
+          </button>
+        </div>
+
+        <div class="perspective-box" id="perspective-insight"></div>
+      </section>
+
+      <!-- Interactive Annotated Palm Preview -->
+      <section class="card">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <div>
+            <div class="section-eyebrow" id="ui-overlay-eye">互動標註</div>
+            <h2 class="section-title" style="font-size:16px;" id="ui-overlay-title">互動掌紋標註圖</h2>
+          </div>
+          <span id="report-source-badge" style="font-size:11px;color:var(--jade);font-weight:600;"></span>
+        </div>
+
+        <div class="annotated-wrap">
+          <img id="report-photo-img" class="annotated-photo hidden" alt="Analyzed palm photo" />
+          <div class="annotated-overlay" id="report-svg-wrap"></div>
+        </div>
+
+        <div class="layer-toggles" role="group" aria-label="Overlay layer toggles">
+          <button type="button" class="layer-btn on" data-layer="major" id="toggle-major" aria-pressed="true">
+            <span class="dot-swatch" style="background:#B23A2E;"></span>
+            <span id="ui-layer-major">主線</span>
+          </button>
+          <button type="button" class="layer-btn on" data-layer="mounts" id="toggle-mounts" aria-pressed="true">
+            <span class="dot-swatch" style="background:#C29B52;"></span>
+            <span id="ui-layer-mounts">掌丘</span>
+          </button>
+          <button type="button" class="layer-btn on" data-layer="quad" id="toggle-quad" aria-pressed="true">
+            <span class="dot-swatch" style="background:#8F6D2C;"></span>
+            <span id="ui-layer-quad">方庭</span>
+          </button>
+          <button type="button" class="layer-btn on" data-layer="special" id="toggle-special" aria-pressed="true">
+            <span class="dot-swatch" style="background:#3E6B5B;"></span>
+            <span id="ui-layer-special">記號</span>
+          </button>
+        </div>
+
+        <div class="svg-callout" id="svg-callout"></div>
+
+        <div class="metrics-strip">
+          <div class="metric-mini"><span class="m-lbl" id="ml-b2">亮度</span><span class="m-val" id="rm-bright">--</span></div>
+          <div class="metric-mini"><span class="m-lbl" id="ml-c2">對比</span><span class="m-val" id="rm-contrast">--</span></div>
+          <div class="metric-mini"><span class="m-lbl" id="ml-s2">飽和</span><span class="m-val" id="rm-sat">--</span></div>
+          <div class="metric-mini"><span class="m-lbl" id="ml-r2">比例</span><span class="m-val" id="rm-ratio">--</span></div>
+          <div class="metric-mini"><span class="m-lbl" id="ml-e2">紋理</span><span class="m-val" id="rm-edge">--</span></div>
+        </div>
+      </section>
+
+      <!-- Module Filter Tabs -->
+      <nav class="module-tabs" aria-label="Report sections" id="module-tabs"></nav>
+
+      <!-- Cross-Line Synergy Synthesis -->
+      <article class="card card-ornament synergy-card report-module" id="mod-syn">
+        <div class="section-eyebrow" id="ui-syn-eye">交叉綜合</div>
+        <h2 class="section-title" id="ui-syn-title">交叉綜合解讀</h2>
+        <p class="section-sub" id="ui-syn-sub"></p>
+        <div class="synergy-formula" id="synergy-formula"></div>
+        <div class="synergy-badges" id="synergy-badges"></div>
+        <div class="copy-block">
+          <div class="copy-tag" id="ui-syn-trad-tag">傳統脈絡</div>
+          <p class="copy-text" id="syn-trad"></p>
+        </div>
+        <div class="copy-block modern">
+          <div class="copy-tag" id="ui-syn-mod-tag">現代白話</div>
+          <p class="copy-text" id="syn-mod"></p>
+        </div>
+        <div class="caution-box" id="syn-caution"></div>
+        <div class="key-watchouts" id="syn-key-watchouts"></div>
+      </article>
+
+      <!-- NEW 5: 氣色與血色提醒 (Palm Tone / Lighting Cue) -->
+      <article class="card report-module" id="mod-tone">
+        <div class="section-eyebrow" id="ui-tone-eye">光影參考</div>
+        <h2 class="section-title" id="ui-tone-title">氣色與血色提醒</h2>
+        <p class="section-sub" id="ui-tone-sub"></p>
+        <div class="tone-display">
+          <div class="tone-swatch" id="tone-swatch"></div>
+          <div class="tone-meta">
+            <div class="tone-label" id="tone-label"></div>
+            <div class="tone-metrics" id="tone-metrics"></div>
+          </div>
+        </div>
+        <p class="copy-text" style="font-size:12.8px;" id="tone-note"></p>
+        <div class="caution-box" id="tone-caution"></div>
+        <div id="health-pacing-slot"></div>
+      </article>
+
+      <!-- NEW 1: 方庭 & 三角庭 (Quad & Great Triangle) -->
+      <article class="card card-ornament report-module" id="mod-qt">
+        <div class="section-eyebrow" id="ui-qt-eye">古典格局</div>
+        <h2 class="section-title" id="ui-qt-title">方庭與三角庭格局</h2>
+        <p class="section-sub" id="ui-qt-sub"></p>
+        <div class="qt-grid" id="qt-container"></div>
+      </article>
+
+      <!-- Module 1: 五行手型 -->
+      <article class="card report-module" id="mod-1">
+        <div class="section-eyebrow" id="ui-m1-eye">模組一</div>
+        <h2 class="section-title" id="ui-m1-title">五行手型</h2>
+        <p class="section-sub" id="mod1-hand-context"></p>
+        <div class="elements-strip" id="elements-strip"></div>
+        <div class="ratio-box">
+          <div class="ratio-labels">
+            <span id="ratio-palm-lbl"></span>
+            <span id="ratio-finger-lbl"></span>
+          </div>
+          <div class="ratio-bar">
+            <div class="ratio-palm" id="ratio-palm-bar" style="width: 57%;"></div>
+            <div class="ratio-finger" id="ratio-finger-bar" style="width: 43%;"></div>
+          </div>
+          <div style="font-size:11px;color:var(--ink-light);margin-top:6px;text-align:center;" id="ratio-desc"></div>
+        </div>
+        <div class="copy-block">
+          <div class="copy-tag" id="ui-m1-trad-tag">傳統中式</div>
+          <p class="copy-text" id="m1-trad"></p>
+        </div>
+        <div class="copy-block modern">
+          <div class="copy-tag" id="ui-m1-mod-tag">現代白話</div>
+          <p class="copy-text" id="m1-mod"></p>
+        </div>
+        <div class="caution-box" id="m1-caution"></div>
+      </article>
+
+      <!-- Module 2: 紋路微觀拆解 -->
+      <article class="card report-module" id="mod-2">
+        <div class="section-eyebrow" id="ui-m2-eye">模組二</div>
+        <h2 class="section-title" id="ui-m2-title">主線與事業線微觀拆解</h2>
+        <p class="section-sub" id="ui-m2-sub"></p>
+        <div id="major-lines-container"></div>
+      </article>
+
+      <!-- 三才流年與階段概覽 -->
+      <article class="card card-ornament report-module" id="mod-time">
+        <div class="section-eyebrow" id="ui-time-eye">趣味參考</div>
+        <h2 class="section-title" id="ui-time-title">三才流年與階段概覽</h2>
+        <p class="section-sub" id="ui-time-sub"></p>
+        <div class="timeline-list" id="timeline-container"></div>
+      </article>
+
+      <!-- 深度維度與行動建議 -->
+      <article class="card report-module" id="mod-guide">
+        <div class="section-eyebrow" id="ui-guide-eye">行動建議</div>
+        <h2 class="section-title" id="ui-guide-title">優勢盲點與日常調適</h2>
+        <p class="section-sub" id="ui-guide-sub"></p>
+        <div class="sb-grid" id="sb-container"></div>
+        <div id="guide-accordions-container"></div>
+      </article>
+
+      <!-- NEW 2: 八丘偏倚與火星之野 -->
+      <article class="card report-module" id="mod-4">
+        <div class="section-eyebrow" id="ui-m4-eye">古典八丘</div>
+        <h2 class="section-title" id="ui-m4-title">八丘偏倚與火星之野</h2>
+        <p class="section-sub" id="ui-m4-sub"></p>
+        <div class="mount-legend" id="mount-legend"></div>
+        <div class="mounts-grid" id="mounts-container"></div>
+        <div class="mars-plain-card" id="mars-plain-container"></div>
+      </article>
+
+      <!-- NEW 3: 進階輔紋 -->
+      <article class="card report-module" id="mod-sec">
+        <div class="section-eyebrow" id="ui-sec-eye">進階輔紋</div>
+        <h2 class="section-title" id="ui-sec-title">火星紋・金星帶・環紋與其他輔紋</h2>
+        <p class="section-sub" id="ui-sec-sub"></p>
+        <div class="minor-list" id="secondary-lines-container"></div>
+      </article>
+
+      <!-- NEW 4: 九大記號 (9 Classic Markings) -->
+      <article class="card card-ornament report-module" id="mod-9m">
+        <div class="section-eyebrow" id="ui-9m-eye">古典記號</div>
+        <h2 class="section-title" id="ui-9m-title">九大記號</h2>
+        <p class="section-sub" id="ui-9m-sub"></p>
+        <div class="markings-grid" id="markings-grid"></div>
+        <div class="marking-detail" id="marking-detail"></div>
+      </article>
+
+      <!-- Module 3: 其他輔助紋 + 特殊掌紋 -->
+      <article class="card report-module" id="mod-3">
+        <div class="section-eyebrow" id="ui-m3-eye">模組三</div>
+        <h2 class="section-title" id="ui-m3-title">事業線與常見輔助紋</h2>
+        <p class="section-sub" id="ui-m3-sub"></p>
+        <div class="minor-list" id="minor-lines-container"></div>
+      </article>
+
+      <article class="card report-module" id="mod-5">
+        <div class="section-eyebrow" id="ui-m5-eye">模組五</div>
+        <h2 class="section-title" id="ui-m5-title">特殊掌紋</h2>
+        <p class="section-sub" id="ui-m5-sub"></p>
+        <div id="special-container"></div>
+      </article>
+
+      <div class="source-note" id="ui-footer-note"></div>
+
+      <!-- Bottom Sticky Actions -->
+      <div class="report-actions">
+        <button type="button" class="btn btn-primary" id="btn-copy-report">
+          <span aria-hidden="true">📋</span>
+          <span id="ui-btn-copy">複製完整報告</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-scan-again">
+          <span aria-hidden="true">↺</span>
+          <span id="ui-btn-again">重新分析</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="analysis-canvas" class="hidden"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
