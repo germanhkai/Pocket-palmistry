@@ -19,9 +19,11 @@ export const I18N = {
     btnCamera: '開啟鏡頭拍照', btnUpload: '從相簿上載',
     demoDivider: '或選擇示範手型即時體驗', btnDemo: '用示範手掌試玩',
     demos: {
-      earth: { badge: '土', title: '土型手', sub: '穩健型' },
+      metal: { badge: '金', title: '金型手', sub: '條理型' },
       wood: { badge: '木', title: '木型手', sub: '文雅型' },
-      fire: { badge: '火', title: '火型手', sub: '行動型' }
+      water: { badge: '水', title: '水型手', sub: '柔韌型' },
+      fire: { badge: '火', title: '火型手', sub: '行動型' },
+      earth: { badge: '土', title: '土型手', sub: '穩健型' }
     },
     scanEye: '本地演算', scanTitle: '正在掃描手掌…',
     scanSourcePhoto: '已讀取本地相片 · 即時分析中',
@@ -132,9 +134,11 @@ export const I18N = {
     btnCamera: 'Take Photo', btnUpload: 'Upload Photo',
     demoDivider: 'Or try a demo archetype instantly', btnDemo: 'Try Demo Hand',
     demos: {
-      earth: { badge: 'E', title: 'Earth', sub: 'Grounded' },
+      metal: { badge: 'M', title: 'Metal', sub: 'Precise' },
       wood: { badge: 'W', title: 'Wood', sub: 'Refined' },
-      fire: { badge: 'F', title: 'Fire', sub: 'Dynamic' }
+      water: { badge: 'Wa', title: 'Water', sub: 'Gentle' },
+      fire: { badge: 'F', title: 'Fire', sub: 'Dynamic' },
+      earth: { badge: 'E', title: 'Earth', sub: 'Grounded' }
     },
     scanEye: 'Local Analysis', scanTitle: 'Scanning Palm…',
     scanSourcePhoto: 'Analyzing local photo via HTML5 Canvas',

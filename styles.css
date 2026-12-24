@@ -339,7 +339,7 @@ body::before {
   content: ""; flex: 1; height: 1px; background: var(--gold-border); opacity: 0.55;
 }
 
-.demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.demo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
 .demo-chip {
   appearance: none; background: var(--surface-soft);
   border: 1px solid rgba(194, 155, 82, 0.34); border-radius: 12px;

@@ -107,7 +107,7 @@ function applyLanguage() {
   $('#ui-demo-divider').textContent = t.demoDivider;
   $('#ui-btn-demo').textContent = t.btnDemo;
 
-  ['earth', 'wood', 'fire'].forEach(k => {
+  ['metal', 'wood', 'water', 'fire', 'earth'].forEach(k => {
     $(`#dc-${k}-badge`).textContent = t.demos[k].badge;
     $(`#dc-${k}-title`).textContent = t.demos[k].title;
     $(`#dc-${k}-sub`).textContent = t.demos[k].sub;
@@ -271,6 +271,7 @@ function handleFileSelected(file) {
     const img = new Image();
     img.onload = () => {
       const metrics = analyzeImageLocally(img);
+      state.photoMetrics = metrics; // Phase E: re-derive once landmarks arrive
       state.sourceType = 'photo';
       state.photoDataUrl = dataUrl;
       state.currentReport = deriveReportFromMetrics(metrics);
@@ -284,6 +285,14 @@ function handleFileSelected(file) {
       // blocks or alters the report. Failure silently keeps Canvas mode.
       detectHandLandmarks(img).then((result) => {
         state.handLandmarks = result.detected ? result : null;
+        // Phase E: classify by real palm proportions once landmarks are
+        // known (initial report used the raised-threshold metrics
+        // fallback). Mount sampling below then applies to this report.
+        if (result.detected && state.photoDataUrl === dataUrl &&
+            state.sourceType === 'photo' && state.photoMetrics) {
+          state.currentReport = deriveReportFromMetrics(state.photoMetrics, result.landmarks);
+          if ($('#screen-report').classList.contains('active')) renderReport();
+        }
         if (
           result.detected &&
           result.handedness &&

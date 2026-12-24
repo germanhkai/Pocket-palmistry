@@ -185,10 +185,14 @@ export function scoreMountSamples(samples) {
   const scores = {};
   for (const key of MOUNT_SCORE_KEYS) {
     const s = samples[key];
+    // Phase E audit: old denominators (18/18/12) + gain 2.2 collapsed
+    // scores to all-3 on ~61% of palms with small inter-mount differences
+    // and made 1 and 5 practically unreachable (0% at small/moderate
+    // differences). Sensitivity raised; uniform palm still scores all 3.
     const relative =
-      0.55 * Math.tanh((s.bright - medBright) / 18) +
-      0.25 * Math.tanh((s.contrast - medContrast) / 18) +
-      0.20 * Math.tanh((s.edge - medEdge) / 12);
+      0.55 * Math.tanh((s.bright - medBright) / 13) +
+      0.25 * Math.tanh((s.contrast - medContrast) / 13) +
+      0.20 * Math.tanh((s.edge - medEdge) / 9);
     const absolute =
       0.5 * Math.tanh((s.contrast - 18) / 22) +
       0.5 * Math.tanh((s.edge - 8) / 14);
@@ -196,7 +200,7 @@ export function scoreMountSamples(samples) {
     if (s.bright < 55) exposure = -0.65 * (55 - s.bright) / 55;
     else if (s.bright > 235) exposure = -0.65 * (s.bright - 235) / 20;
     const activity = 0.8 * relative + 0.2 * absolute + exposure;
-    scores[key] = clampScore(3 + 2.2 * activity);
+    scores[key] = clampScore(3 + 3.0 * activity);
   }
   return scores;
 }

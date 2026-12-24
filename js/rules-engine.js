@@ -477,6 +477,326 @@ export const ARCHETYPES = {
       { key: 'triple', name: { zh: '川字掌', en: 'Triple-Line Palm' }, status: 'none', desc: { zh: '起點緊湊集中，能量易凝聚。', en: 'Unified focus toward shared goals.' } },
       { key: 'phoenix', name: { zh: '鳳眼紋', en: 'Phoenix Eye' }, status: 'subtleSp', desc: { zh: '微現眼形紋理，直覺敏銳。', en: 'Subtle ring hints at sharp timing.' } }
     ]
+  },
+
+  // Phase E: metal archetype (newly written copy, same field shape as earth/wood/fire)
+  metal: {
+    id: 'metal', elKey: 'metal', color: '#7D8590',
+    seal: { zh: '金', en: 'M' },
+    title: { zh: '金型手・條理型', en: 'Metal Hand' },
+    subtitle: { zh: '俐落明快・重秩序與分寸', en: 'Precise, orderly, and composed' },
+    palmPct: 56, fingerPct: 44,
+    ratioDesc: { zh: '掌面方正、手指整齊俐落，做事講求條理與效率', en: 'Square palm with neat, tidy fingers' },
+    metrics: { bright: '158', contrast: '44', sat: '27%', ratio: '0.80', edge: '19%' },
+    tone: {
+      swatch: '#D9BBA3',
+      label: { zh: '清潤明淨・氣色俐落', en: 'Clear & Composed Tone' },
+      note: { zh: '明暗分佈均勻，呈現清爽利落的日常能量基調。', en: 'Even brightness suggests a clear, composed baseline energy.' },
+      caution: { zh: '光線太硬時掌面容易顯得緊繃；拍照宜用柔和自然光，平日也記得讓肩頸放鬆。', en: 'Harsh light can make the palm look tense; prefer soft daylight and remember to relax your shoulders.' }
+    },
+    quadTri: {
+      quad: {
+        title: { zh: '方庭', en: 'Quadrangle' },
+        status: 'clear',
+        statusLabel: { zh: '中段整齊・條理分明', en: 'Neat Middle · Well-Ordered' },
+        desc: { zh: '感情線與智慧線中段間距整齊，象徵思路有條理、待人有分寸，喜歡把事情分門別類處理。', en: 'An even Quadrangle middle reflects an orderly mind and a measured, fair way with people.' },
+        watch: { zh: '太講求規矩時，容易對自己與別人都太嚴格，偶爾容許一點彈性會更輕鬆。', en: 'High standards can turn strict; a little flexibility lightens the load for everyone.' }
+      },
+      tri: {
+        title: { zh: '三角庭', en: 'Great Triangle' },
+        status: 'clear',
+        statusLabel: { zh: '輪廓俐落', en: 'Crisp Outline' },
+        desc: { zh: '生命、智慧與事業線圍合俐落，是目標清晰、執行有節奏的指標。', en: 'A crisp Great Triangle points to clear goals and a steady execution rhythm.' },
+        watch: { zh: '節奏排得太滿時，記得預留緩衝，免得小變數打亂全盤。', en: 'Leave buffer in tight schedules so small surprises do not cascade.' }
+      }
+    },
+    synergy: {
+      elem: { zh: '金型掌', en: 'Metal Palm' },
+      lines: { zh: '俐落三線', en: 'Crisp Lines' },
+      mounts: { zh: '土星・水星明淨', en: 'Saturn & Mercury' },
+      badges: { zh: ['金 × 平直智慧線', '方庭整齊', '條理效率派'], en: ['Metal × Straight Head', 'Neat Quadrangle', 'Orderly Achiever'] },
+      trad: { zh: '金形方正配俐落主線，傳統視為明辨是非、行事有章法的格局。', en: 'A square Metal palm with crisp lines is classically linked to clarity and principled follow-through.' },
+      mod: { zh: '你的核心優勢是「準」與「穩」。混亂的局面交到你手上，往往很快被整理出頭緒。', en: 'Your signature edge is precision—messy situations quickly gain structure in your hands.' },
+      caution: { zh: '追求完美有時會變成挑剔，意見不合時語氣容易偏硬，留意先聽完再回應。', en: 'Perfectionism can sound critical; hearing others out first softens disagreements.' },
+      keyWatchouts: {
+        zh: [
+          '標準訂得太高，容易對自己與夥伴都過分嚴苛，累積不必要的壓力。',
+          '不喜歡計畫被打亂，突發變化時反應容易偏僵硬。',
+          '表達直接俐落，有時會讓人覺得距離感較重。',
+          '習慣把情緒收起處理，久了容易獨自承受疲憊。'
+        ],
+        en: [
+          'Very high standards can strain both you and your partners.',
+          'Disrupted plans may trigger rigid reactions instead of quick pivots.',
+          'Direct, tidy communication can sometimes feel distant to others.',
+          'Keeping feelings private can quietly accumulate fatigue.'
+        ]
+      }
+    },
+    innateNote: { zh: '先天潛質（左手）：天生重秩序與分寸，對細節與品質有自然的要求。', en: 'Innate view (Left): Naturally orderly, with an instinct for detail and quality.' },
+    acquiredNote: { zh: '後天現況（右手）：近期更懂得在效率與人情之間拿捏，節奏愈來愈成熟。', en: 'Acquired view (Right): Balancing efficiency with warmth more gracefully these days.' },
+    m1Trad: { zh: '掌方指齊，紋理明淨，傳統視為思慮清明、行事有章。', en: 'A square palm with tidy fingers reflects clear thinking and methodical action.' },
+    m1Mod: { zh: '做事講求方法與效率，喜歡先訂規則再推進。', en: 'You like clear methods: set the rules, then move efficiently.' },
+    m1Caution: { zh: '規矩訂得太死時，創意與彈性容易被壓住，適時留一點空白。', en: 'Overly rigid rules can squeeze creativity—leave some breathing room.' },
+    major: [
+      {
+        key: 'life', color: '#B23A2E', length: 80, depth: 78, clarity: 84,
+        name: { zh: '生命線', en: 'Life Line' },
+        origin: { zh: '起於虎口，與智慧線短暫相連後俐落展開。', en: 'Begins at the web with a brief joint start, then arcs cleanly.' },
+        ending: { zh: '尾端收於腕上，弧度規整。', en: 'Ends neatly above the wrist with an even curve.' },
+        branches: { zh: '主線清晰，少雜紋干擾。', en: 'Clean main line with few stray branches.' },
+        trad: { zh: '地紋明淨，主生活有節奏、適應力佳。', en: 'A clean arc mirrors rhythmic living and good adaptability.' },
+        mod: { zh: '作息與步調穩定，恢復力不錯。', en: 'Steady routines support solid recovery.' },
+        watch: { zh: '太依賴固定節奏時，旅行或加班容易打亂狀態，預先安排調整期。', en: 'Rigid routines can wobble during travel or overtime—plan transitions.' }
+      },
+      {
+        key: 'head', color: '#3E6B5B', length: 78, depth: 84, clarity: 90,
+        name: { zh: '智慧線', en: 'Head Line' },
+        origin: { zh: '起自食指下方，走勢平直俐落。', en: 'Starts below the index and runs straight and crisp.' },
+        ending: { zh: '止於掌心偏右，收尾乾淨。', en: 'Ends cleanly across the mid-palm.' },
+        branches: { zh: '少分叉，專注度高。', en: 'Few forks; highly focused.' },
+        trad: { zh: '平直分明，主判斷明快、重邏輯與證據。', en: 'Straight and distinct—quick, evidence-based judgment.' },
+        mod: { zh: '擅長分析利弊、快速定案。', en: 'You weigh pros and cons and decide efficiently.' },
+        watch: { zh: '太快下結論時，偶爾會忽略別人的感受與未說出口的顧慮。', en: 'Fast conclusions can overlook unspoken concerns.' }
+      },
+      {
+        key: 'heart', color: '#C29B52', length: 70, depth: 72, clarity: 80,
+        name: { zh: '感情線', en: 'Heart Line' },
+        origin: { zh: '起於小指側掌緣，走勢平穩。', en: 'Originates on the ulnar edge with a steady course.' },
+        ending: { zh: '止於食指下方，理性而克制。', en: 'Ends beneath the index—rational and measured.' },
+        branches: { zh: '紋理整齊，情緒表達有分寸。', en: 'Tidy texture; measured emotional expression.' },
+        trad: { zh: '平直清晰，主重承諾、講道理。', en: 'Even and clear—values commitment and reason.' },
+        mod: { zh: '感情表達含蓄但可靠，說到做到。', en: 'Reserved yet dependable in affection.' },
+        watch: { zh: '太少把心意說出口，親近的人未必感受得到你的在乎。', en: 'Unspoken care may go unnoticed—say it sometimes.' }
+      },
+      {
+        key: 'fate', color: '#8C6D3F', length: 82, depth: 80, clarity: 86,
+        name: { zh: '事業線', en: 'Fate Line' },
+        origin: { zh: '自掌底筆直上升，方向感明確。', en: 'Rises straight from the wrist with clear direction.' },
+        ending: { zh: '延伸至土星丘下方，收尾俐落。', en: 'Ascends cleanly toward Saturn.' },
+        branches: { zh: '與智慧線交匯清晰，以專業與紀律累積。', en: 'Clean crossing; growth through craft and discipline.' },
+        trad: { zh: '玉柱紋端正，宜以專業與信譽立足。', en: 'Upright line favors reputation built on craft.' },
+        mod: { zh: '適合需要精準與責任感的崗位。', en: 'Thrives where precision and accountability matter.' },
+        watch: { zh: '太專注單一路線時，跨界機會容易被你先排除。', en: 'Single-track focus can screen out cross-field chances.' }
+      }
+    ],
+    timeline: [
+      { stage: { zh: '青年期', en: 'Early Years' }, age: '18–30', career: { zh: '建立專業', en: 'Skill Building' }, rhythm: { zh: '紀律打底', en: 'Disciplined' }, social: { zh: '重質不重量', en: 'Quality Ties' }, desc: { zh: '重心在累積專業與信譽，基礎打得愈穩，往後愈省力。', en: 'Building craft and credibility early pays compound interest later.' }, pitfall: { zh: '太怕出錯而不敢嘗試，容易錯過探索的窗口。', en: 'Fear of mistakes can narrow early exploration.' } },
+      { stage: { zh: '壯年期', en: 'Prime Years' }, age: '31–50', career: { zh: '獨當一面', en: 'Ownership' }, rhythm: { zh: '高效有序', en: 'Efficient' }, social: { zh: '受人信賴', en: 'Trusted' }, desc: { zh: '專業影響力提升，成為團隊裡定錨的人；記得適時授權。', en: 'You become the team anchor—remember to delegate.' }, pitfall: { zh: '事事親力親為，容易把自己排到透支。', en: 'Doing everything yourself risks overload.' } },
+      { stage: { zh: '成熟期', en: 'Later Years' }, age: '51+', career: { zh: '傳承經驗', en: 'Mentoring' }, rhythm: { zh: '從容有序', en: 'Composed' }, social: { zh: '知交相伴', en: 'Close Ties' }, desc: { zh: '享受紀律帶來的從容，也樂於把經驗分享給後輩。', en: 'Discipline ripens into ease and generous mentoring.' }, pitfall: { zh: '太習慣自己的方法，偶爾難以接納新工具與新觀念。', en: 'Settled methods can resist new tools and ideas.' } }
+    ],
+    strengths: { zh: ['條理清晰，執行俐落', '判斷明快，重證據', '守信可靠，品質穩定'], en: ['Orderly, crisp execution', 'Clear evidence-based judgment', 'Reliable, consistent quality'] },
+    blindspots: { zh: ['標準太高易挑剔', '不喜歡計畫被打亂', '情緒表達偏含蓄'], en: ['Perfectionism can criticize', 'Dislikes disrupted plans', 'Reserved emotional expression'] },
+    guidance: [
+      { title: { zh: '事業協作與適合環境', en: 'Work Style & Collaboration Fit' }, trad: { zh: '金氣喜明淨，宜制度清晰、重品質之業。', en: 'Thrives in clear systems that reward quality.' }, mod: { zh: '適合財務、法務、工程、品管或管理崗位，與創意派互補最佳。', en: 'Great in finance, legal, engineering, QA, or management—paired with creative partners.' } },
+      { title: { zh: '感情與人際溝通模式', en: 'Love & Communication Style' }, trad: { zh: '重承諾、講道理，細水長流。', en: 'Values commitment and reason over drama.' }, mod: { zh: '偶爾主動表達欣賞與感謝，關係會更溫暖。', en: 'Voicing appreciation now and then warms every bond.' } },
+      { title: { zh: '五行節奏與生活調適參考', en: 'Lifestyle Balance Tips' }, trad: { zh: '金堅宜柔，適度伸展與親近自然最能平衡。', en: 'Balances firmness with stretching and fresh air.' }, mod: { zh: '為行程留白，安排散步、音樂或手作等放鬆活動。', en: 'Schedule white space: walks, music, or hands-on hobbies.' } }
+    ],
+    mounts: [
+      { key: 'venus', score: 3, lean: { zh: '偏木星', en: '→ Jupiter' }, note: { zh: '重情而有分寸。', en: 'Warm yet measured.' }, watch: { zh: '太克制有時顯得疏離。', en: 'Restraint can read as distance.' } },
+      { key: 'jupiter', score: 3, lean: { zh: '偏土星', en: '→ Saturn' }, note: { zh: '有抱負而不張揚。', en: 'Quiet ambition.' }, watch: { zh: '功勞容易被低調掩蓋。', en: 'Modesty can hide contributions.' } },
+      { key: 'saturn', score: 4, lean: { zh: '端正明淨', en: 'Centered' }, note: { zh: '專注自律，耐得住打磨。', en: 'Focused, disciplined, patient.' }, watch: { zh: '易鑽牛角尖或自我要求過高。', en: 'Can ruminate or over-demand of self.' } },
+      { key: 'sun', score: 3, lean: { zh: '偏水星', en: '→ Mercury' }, note: { zh: '審美簡潔俐落。', en: 'Clean, minimal taste.' }, watch: { zh: '表達創意時略偏保守。', en: 'May hold back bold flair.' } },
+      { key: 'mercury', score: 4, lean: { zh: '偏太陽', en: '→ Sun' }, note: { zh: '溝通精準、反應明快。', en: 'Precise, quick communicator.' }, watch: { zh: '語速太快時容易顯得急。', en: 'Fast delivery can feel rushed.' } },
+      { key: 'moon', score: 2, lean: { zh: '內斂平穩', en: 'Understated' }, note: { zh: '想像內斂，重實際。', en: 'Quiet imagination, practical bent.' }, watch: { zh: '壓力大時更需要刻意放空。', en: 'Needs deliberate downtime under stress.' } }
+    ],
+    marsPlain: {
+      title: { zh: '明淨俐落型', en: 'Clear & Composed' },
+      desc: { zh: '掌心「火星之野」平整明淨，象徵壓力下仍能保持條理與冷靜。', en: 'An even Plain of Mars mirrors order and calm under pressure.' },
+      watch: { zh: '溫馨提示：繃緊太久容易累積疲憊，適時鬆一鬆肩頸、深呼吸幾下。', en: 'Gentle Reminder: Staying braced too long accumulates fatigue—drop your shoulders and breathe.' }
+    },
+    secondary: [
+      { name: { zh: '火星紋', en: 'Line of Mars' }, status: 'subtle', trad: { zh: '生命線內側見淡淡副紋，傳統視為穩固助力之象。', en: 'Faint inner support line, classically linked to steady backing.' }, watch: { zh: '底子好也別長期透支，節奏規律最長久。', en: 'Good reserves still need regular rest.' } },
+      { name: { zh: '金星帶', en: 'Girdle of Venus' }, status: 'none', trad: { zh: '未明顯見金星帶，感受力偏理性平穩。', en: 'Not prominent; sensitivity reads calm and rational.' }, watch: { zh: '偶爾讓音樂與藝術走進日常會更平衡。', en: 'Invite music and art in occasionally.' } },
+      { name: { zh: '梭羅門環', en: 'Ring of Solomon' }, status: 'clear', trad: { zh: '食指下弧痕清晰，具洞察與領導潛質。', en: 'Clear arc beneath Jupiter hints at insight and leadership.' }, watch: { zh: '看得遠之餘，別忘了照顧眼前細節與人心。', en: 'Pair far sight with care for details and feelings.' } },
+      { name: { zh: '土星環', en: 'Ring of Saturn' }, status: 'none', trad: { zh: '未明顯見土星環，行事較少陷入反覆思量。', en: 'Not prominent; less prone to heavy over-analysis.' }, watch: { zh: '維持明快節奏即可。', en: 'Keep your crisp pace.' } },
+      { name: { zh: '婚姻紋', en: 'Marriage Line' }, status: 'clear', trad: { zh: '小指下紋理平直，主重視承諾與尊重。', en: 'Even line reflects commitment and mutual respect.' }, watch: { zh: '平淡之中記得偶爾製造小驚喜。', en: 'Small surprises keep steady bonds warm.' } },
+      { name: { zh: '手頸紋', en: 'Bracelet Lines' }, status: 'clear', trad: { zh: '腕際橫紋連貫平直，映照日常調度有序。', en: 'Continuous wrist bracelets mirror orderly daily management.' }, watch: { zh: '若紋路偏斷裂，多半是提醒最近節奏偏趕，宜放慢半拍。', en: 'Broken segments nudge you to ease a rushed schedule.' } },
+      { name: { zh: '直觀紋', en: 'Intuition Line' }, key: 'intuition', status: 'none', trad: { zh: '未明顯見弧紋，處事偏重證據與邏輯。', en: 'Not prominent; favors evidence and logic.' }, watch: { zh: '偶爾也可以給第一直覺一點參考權重。', en: 'Give first impressions an occasional listen.' } },
+      { name: { zh: '放縱紋', en: 'Routine-Sensitivity Line' }, key: 'indulgence', status: 'none', trad: { zh: '未明顯見月丘下緣橫紋。', en: 'Not prominent along the lower ulnar edge.' }, watch: { zh: '維持目前規律的作息即可。', en: 'Keep enjoying your regular routine.' } }
+    ],
+    markings: [
+      { id: 'star', name: { zh: '星形', en: 'Star' }, status: 'none', loc: { zh: '未見顯著位置', en: 'None notable' }, desc: { zh: '未見明顯星紋，氣場偏沉穩俐落。', en: 'No notable star mark—energy reads composed.' }, watch: { zh: '保持俐落步調便是優勢。', en: 'Crisp pacing remains your ally.' } },
+      { id: 'island', name: { zh: '島形', en: 'Island' }, status: 'none', loc: { zh: '未見顯著位置', en: 'None notable' }, desc: { zh: '未見明顯島紋，思緒較少打結。', en: 'No notable island—thoughts stay untangled.' }, watch: { zh: '忙碌時仍記得安排休息。', en: 'Still schedule rest when busy.' } },
+      { id: 'spot', name: { zh: '斑點', en: 'Spot' }, status: 'none', loc: { zh: '掌面清淨', en: 'Clear surface' }, desc: { zh: '無顯著斑點記號。', en: 'No prominent spot marking noted.' }, watch: { zh: '維持正常作息即可。', en: 'Keep up simple everyday balance.' } },
+      { id: 'cross', name: { zh: '十字形', en: 'Cross' }, status: 'subtle', loc: { zh: '方庭邊緣微現', en: 'Edge of Quadrangle' }, desc: { zh: '重視獨立思考與個人空間。', en: 'Values independent thinking and personal space.' }, watch: { zh: '意見不同時，先停一停再溝通會更順。', en: 'Pause before debating differing views.' } },
+      { id: 'triangle', name: { zh: '三角形', en: 'Triangle' }, status: 'present', loc: { zh: '掌心三角庭', en: 'Great Triangle' }, desc: { zh: '傳統視作條理分明、擅長統籌之記。', en: 'Classic emblem of structure and coordination.' }, watch: { zh: '別把規則訂得太死，留一點彈性。', en: 'Avoid over-tight rules; keep some flex.' } },
+      { id: 'grille', name: { zh: '格子形', en: 'Grille' }, status: 'none', loc: { zh: '未見顯著位置', en: 'None notable' }, desc: { zh: '未見明顯格子紋，心思較為專注。', en: 'No notable grille—focus reads concentrated.' }, watch: { zh: '專注之餘記得抬頭放鬆眼睛。', en: 'Look up and rest your eyes sometimes.' } },
+      { id: 'square', name: { zh: '四角形', en: 'Square' }, status: 'present', loc: { zh: '方庭中央', en: 'Center Quad' }, desc: { zh: '正向「護衛・韌性徽章」：計畫臨時轉彎時，具備重新整隊、冷靜應變與彈回節奏的能力。', en: 'Positive “protection & resilience badge”: strong ability to regroup and bounce back when plans shift.' }, watch: { zh: '別因追求萬無一失而拖慢決定。', en: 'Don’t wait for zero risk before acting.' } },
+      { id: 'circle', name: { zh: '圓環', en: 'Circle' }, status: 'none', loc: { zh: '未見顯著位置', en: 'None notable' }, desc: { zh: '掌面未見明顯獨立圓環。', en: 'No distinct standalone circle noted.' }, watch: { zh: '偶爾為生活設一個新目標能增添動力。', en: 'A fresh goal can add momentum.' } },
+      { id: 'trident', name: { zh: '鋒形／三叉', en: 'Trident' }, status: 'subtle', loc: { zh: '智慧線尾端', en: 'End of Head Line' }, desc: { zh: '尾端微叉，代表邏輯之中兼顧多角度思考。', en: 'Light fork blends logic with multi-angle thinking.' }, watch: { zh: '選項太多時設下截止時間，避免猶豫。', en: 'Set gentle deadlines when options multiply.' } }
+    ],
+    minor: [
+      { name: { zh: '財運紋', en: 'Wealth Line' }, status: 'clear', trad: { zh: '小指下細紋整齊，主正財與規劃累積。', en: 'Neat lines favor earned income and planned saving.' }, mod: { zh: '紀律理財與長線規劃最適合你。', en: 'Disciplined, long-horizon planning suits you.' } },
+      { name: { zh: '人緣紋', en: 'Popularity Line' }, status: 'mod', trad: { zh: '月丘旁斜紋平順，易得信任與尊重。', en: 'Smooth angled lines reflect trust and respect.' }, mod: { zh: '可靠度讓人願意長期與你合作。', en: 'Reliability builds lasting collaboration.' } },
+      { name: { zh: '創作紋', en: 'Creativity Line' }, status: 'subtle', trad: { zh: '審美偏向簡潔精準。', en: 'Favors clean, precise craft.' }, mod: { zh: '適合把作品打磨到細節到位。', en: 'Polishing details feels rewarding.' } },
+      { name: { zh: '健康紋', en: 'Health Line' }, key: 'health', isTransient: true, status: 'mod', trad: { zh: '屬於「最易生滅之紋」，反映當下節奏而非固定命運；目前走勢平穩，屬相對均衡狀態。', en: 'The most transient line on the palm—reflects current pacing rather than fixed destiny. Currently even and balanced.' }, mod: { zh: '保持規律作息與適度伸展即可（非醫療判斷）。', en: 'Keep steady routines and gentle stretches (non-medical).' } }
+    ],
+    special: [
+      { key: 'simian', name: { zh: '斷掌', en: 'Simian Line' }, status: 'none', desc: { zh: '三大主線各自獨立，理性與感受容易維持平衡。', en: 'Distinct major lines balance logic and feeling.' } },
+      { key: 'triple', name: { zh: '川字掌', en: 'Triple-Line Palm' }, status: 'present', desc: { zh: '三線起點獨立，富有主見與判斷力。', en: 'Independent starts symbolize strong judgment.' } },
+      { key: 'phoenix', name: { zh: '鳳眼紋', en: 'Phoenix Eye' }, status: 'subtleSp', desc: { zh: '拇指節微現環紋，心思細膩敏銳。', en: 'Subtle thumb ring hints at perceptiveness.' } }
+    ]
+  },
+
+  // Phase E: water archetype (newly written copy, same field shape as earth/wood/fire)
+  water: {
+    id: 'water', elKey: 'water', color: '#2E5F7A',
+    seal: { zh: '水', en: 'Wa' },
+    title: { zh: '水型手・柔韌型', en: 'Water Hand' },
+    subtitle: { zh: '溫潤靈活・善體察與調和', en: 'Gentle, adaptable, and perceptive' },
+    palmPct: 54, fingerPct: 46,
+    ratioDesc: { zh: '掌面修長柔潤、手指勻稱，富感受力與彈性', en: 'Elongated, supple palm with even fingers' },
+    metrics: { bright: '160', contrast: '40', sat: '30%', ratio: '0.74', edge: '17%' },
+    tone: {
+      swatch: '#DCBFA8',
+      label: { zh: '柔潤清和・氣色溫順', en: 'Soft & Serene Tone' },
+      note: { zh: '明暗過渡柔和，呈現溫潤平和的日常能量基調。', en: 'Soft tonal transitions suggest a gentle, even baseline energy.' },
+      caution: { zh: '光線偏冷時掌面容易顯得蒼白；拍照宜用柔和自然光，平日記得保暖與休息。', en: 'Cool light can wash the palm out; prefer soft daylight and keep warm and rested.' }
+    },
+    quadTri: {
+      quad: {
+        title: { zh: '方庭', en: 'Quadrangle' },
+        status: 'clear',
+        statusLabel: { zh: '中段寬柔・包容體察', en: 'Wide & Soft · Empathetic' },
+        desc: { zh: '感情線與智慧線中段間距寬柔，象徵心胸開闊、善於體察他人感受。', en: 'A wide, soft Quadrangle middle reflects openness and sensitivity to others.' },
+        watch: { zh: '太在意別人感受時，容易委屈自己，記得先照顧好自己的需要。', en: 'Caring for everyone else first can sideline your own needs.' }
+      },
+      tri: {
+        title: { zh: '三角庭', en: 'Great Triangle' },
+        status: 'clear',
+        statusLabel: { zh: '輪廓柔和', en: 'Soft Outline' },
+        desc: { zh: '生命、智慧與事業線圍合柔和，是感受、思考與行動彼此調和的指標。', en: 'A soft Great Triangle shows feeling, thinking, and action in gentle balance.' },
+        watch: { zh: '方向太多時容易隨波逐流，適時為自己定一個優先次序。', en: 'Too many directions can drift—set your own priorities.' }
+      }
+    },
+    synergy: {
+      elem: { zh: '水型掌', en: 'Water Palm' },
+      lines: { zh: '柔順三線', en: 'Flowing Lines' },
+      mounts: { zh: '月丘・金星柔潤', en: 'Moon & Venus' },
+      badges: { zh: ['水 × 柔順感情線', '方庭寬柔', '調和體察派'], en: ['Water × Flowing Heart', 'Soft Quadrangle', 'Gentle Harmonizer'] },
+      trad: { zh: '水形修長配柔順主線，傳統視為靈活變通、善於調和的格局。', en: 'An elongated Water palm with flowing lines is classically linked to adaptability and harmony.' },
+      mod: { zh: '你的核心優勢是「柔」與「察」。你能讀懂氣氛，在僵局裡找到轉圜的空間。', en: 'Your signature edge is attunement—you read the room and find room to manoeuvre.' },
+      caution: { zh: '感受力強有時會變成容易受環境影響，情緒起伏時記得先安頓自己。', en: 'Strong sensitivity can absorb surrounding moods; steady yourself first.' },
+      keyWatchouts: {
+        zh: [
+          '太顧及別人感受，容易把自己的需要放到最後。',
+          '選項太多時容易猶豫，遲遲未能定案。',
+          '情緒容易受環境與他人影響，起伏較明顯。',
+          '不喜歡正面衝突，有時會用迴避代替溝通。'
+        ],
+        en: [
+          'Putting others first can leave your own needs last.',
+          'Many options can stall decisions.',
+          'Moods readily absorb the surrounding atmosphere.',
+          'Avoiding conflict can replace honest conversation.'
+        ]
+      }
+    },
+    innateNote: { zh: '先天潛質（左手）：天生感受細膩、想像豐富，對氛圍與人心特別敏銳。', en: 'Innate view (Left): Naturally sensitive and imaginative, attuned to atmosphere and people.' },
+    acquiredNote: { zh: '後天現況（右手）：近期更懂得在柔軟與界線之間平衡，處事愈來愈從容。', en: 'Acquired view (Right): Balancing softness with healthy boundaries more gracefully.' },
+    m1Trad: { zh: '掌長指勻，紋理柔順，傳統視為靈活通達、善於應變。', en: 'An elongated palm with even fingers reflects flexibility and ease of adaptation.' },
+    m1Mod: { zh: '做事講求順勢與調和，擅長在變化中找到出路。', en: 'You work with the current and find paths through change.' },
+    m1Caution: { zh: '太順應環境時，自己的目標容易被沖淡，記得守住一條主線。', en: 'Over-adapting can dilute your own goals—keep one main thread.' },
+    major: [
+      {
+        key: 'life', color: '#B23A2E', length: 82, depth: 74, clarity: 80,
+        name: { zh: '生命線', en: 'Life Line' },
+        origin: { zh: '起於虎口，弧度寬柔地展開。', en: 'Begins at the web and arcs out generously.' },
+        ending: { zh: '尾端收於腕上，走向柔順。', en: 'Ends softly above the wrist.' },
+        branches: { zh: '中段見細小向上支線，象徵階段性嘗試。', en: 'Fine upward shoots hint at periodic new attempts.' },
+        trad: { zh: '地紋寬柔，主適應環境力佳、隨遇而安。', en: 'A broad soft arc mirrors adaptability and ease.' },
+        mod: { zh: '生活彈性好，轉換環境時恢復得快。', en: 'You adjust quickly when surroundings change.' },
+        watch: { zh: '太隨遇而安時，作息容易被打亂，保留幾個固定錨點。', en: 'Too much flexibility can scatter routines—keep a few anchors.' }
+      },
+      {
+        key: 'head', color: '#3E6B5B', length: 80, depth: 72, clarity: 82,
+        name: { zh: '智慧線', en: 'Head Line' },
+        origin: { zh: '起自食指下方，略帶弧度下行。', en: 'Starts below the index with a gentle downward curve.' },
+        ending: { zh: '止於月丘方向，想像力豐富。', en: 'Slopes toward the Moon mount—rich imagination.' },
+        branches: { zh: '尾端微叉，兼顧理性與直覺。', en: 'Light terminal fork blends logic and intuition.' },
+        trad: { zh: '微彎下行，主思維靈活、富聯想力。', en: 'A gentle slope reflects flexible, associative thinking.' },
+        mod: { zh: '擅長換位思考與創意解題。', en: 'Strong at perspective-taking and creative solutions.' },
+        watch: { zh: '想法太多時容易分心，先完成一件再開下一件。', en: 'Many ideas can scatter focus—finish one first.' }
+      },
+      {
+        key: 'heart', color: '#C29B52', length: 84, depth: 80, clarity: 82,
+        name: { zh: '感情線', en: 'Heart Line' },
+        origin: { zh: '起於小指側掌緣，弧度柔潤。', en: 'Originates on the ulnar edge with a soft curve.' },
+        ending: { zh: '止於食指與中指之間，溫情與理性兼備。', en: 'Ends between index and middle—warmth with reason.' },
+        branches: { zh: '見細小向上支線，情感表達細膩。', en: 'Fine upward branches; delicate expression.' },
+        trad: { zh: '弧度柔潤，主重情、善體諒。', en: 'A soft curve denotes warmth and empathy.' },
+        mod: { zh: '習慣用體貼與傾聽維繫關係。', en: 'You nurture bonds through listening and care.' },
+        watch: { zh: '太投入別人情緒時，記得為自己留一點空間。', en: 'Leave space for yourself amid others’ feelings.' }
+      },
+      {
+        key: 'fate', color: '#8C6D3F', length: 68, depth: 66, clarity: 74,
+        name: { zh: '事業線', en: 'Fate Line' },
+        origin: { zh: '自掌心下段緩緩起勢，方向隨經歷成形。', en: 'Rises gradually from the lower palm, shaped by experience.' },
+        ending: { zh: '向上延伸至土星丘下方，走向柔和。', en: 'Ascends softly toward Saturn.' },
+        branches: { zh: '中段見支線匯入，象徵貴人與合作助力。', en: 'Merging branches hint at helpful collaborations.' },
+        trad: { zh: '玉柱紋柔順，宜以人緣與專業並進。', en: 'A supple line favors progress through rapport and craft.' },
+        mod: { zh: '適合需要溝通、照顧或創意的崗位。', en: 'Thrives in communication, care, or creative roles.' },
+        watch: { zh: '方向感偶爾模糊時，為自己訂一個短期目標。', en: 'Set short-term goals when direction feels foggy.' }
+      }
+    ],
+    timeline: [
+      { stage: { zh: '青年期', en: 'Early Years' }, age: '18–30', career: { zh: '探索嘗試', en: 'Exploring' }, rhythm: { zh: '靈活多變', en: 'Flexible' }, social: { zh: '廣結善緣', en: 'Wide Circle' }, desc: { zh: '重心在探索與累積經驗，每次嘗試都擴闊視野。', en: 'Exploration broadens your horizon with every attempt.' }, pitfall: { zh: '興趣太多容易樣樣淺嘗，記得選一兩樣深耕。', en: 'Too many interests can stay shallow—deepen one or two.' } },
+      { stage: { zh: '壯年期', en: 'Prime Years' }, age: '31–50', career: { zh: '調和承擔', en: 'Harmonizing' }, rhythm: { zh: '張弛有度', en: 'Balanced' }, social: { zh: '深厚信任', en: 'Deep Trust' }, desc: { zh: '成為團隊裡的潤滑劑與橋樑；記得同時照顧自己。', en: 'You bridge people and ease friction—care for yourself too.' }, pitfall: { zh: '習慣先顧別人，容易把自己排到透支。', en: 'Habitually putting others first risks burnout.' } },
+      { stage: { zh: '成熟期', en: 'Later Years' }, age: '51+', career: { zh: '分享智慧', en: 'Sharing Wisdom' }, rhythm: { zh: '從容舒緩', en: 'Unhurried' }, social: { zh: '知交常伴', en: 'Close Ties' }, desc: { zh: '享受人情溫暖與從容節奏，樂於分享人生體會。', en: 'Warm company and an unhurried rhythm suit this stage.' }, pitfall: { zh: '太遷就晚輩安排，偶爾忘了自己的喜好。', en: 'Accommodating family plans can sideline your own joys.' } }
+    ],
+    strengths: { zh: ['感受細膩，善讀氣氛', '靈活變通，適應力強', '溫和體貼，易得信任'], en: ['Reads atmosphere sensitively', 'Flexible and adaptable', 'Gentle, earns trust'] },
+    blindspots: { zh: ['太顧別人忽略自己', '選項多時易猶豫', '情緒易受環境影響'], en: ['Neglects own needs', 'Hesitates among options', 'Mood absorbs surroundings'] },
+    guidance: [
+      { title: { zh: '事業協作與適合環境', en: 'Work Style & Collaboration Fit' }, trad: { zh: '水氣喜流通，宜重溝通與人情之業。', en: 'Thrives where communication and rapport matter.' }, mod: { zh: '適合教育、輔導、設計、服務或協調崗位，與條理派互補最佳。', en: 'Great in education, counselling, design, service, or coordination—paired with orderly partners.' } },
+      { title: { zh: '感情與人際溝通模式', en: 'Love & Communication Style' }, trad: { zh: '重情重義、細水長流。', en: 'Values loyalty and gentle consistency.' }, mod: { zh: '把自己的需要也說出口，關係會更對等長久。', en: 'Voicing your own needs keeps bonds equal and lasting.' } },
+      { title: { zh: '五行節奏與生活調適參考', en: 'Lifestyle Balance Tips' }, trad: { zh: '水柔宜定，規律作息與親近自然最能平衡。', en: 'Balances fluidity with routine and nature.' }, mod: { zh: '留白給散步、音樂或泡茶等靜心活動，幫情緒沉澱。', en: 'Save room for walks, music, or tea to let feelings settle.' } }
+    ],
+    mounts: [
+      { key: 'venus', score: 4, lean: { zh: '偏月丘', en: '→ Moon' }, note: { zh: '溫潤重情，講求生活感受。', en: 'Warm; values lived feeling.' }, watch: { zh: '情重時容易操心太多。', en: 'Can over-worry for loved ones.' } },
+      { key: 'jupiter', score: 3, lean: { zh: '偏土星', en: '→ Saturn' }, note: { zh: '有理想而不強求。', en: 'Idealistic without forcing.' }, watch: { zh: '太隨和有時會被忽略意見。', en: 'Easygoing ways can mute your voice.' } },
+      { key: 'saturn', score: 2, lean: { zh: '內斂柔和', en: 'Understated' }, note: { zh: '不喜拘束，重自由節奏。', en: 'Dislikes rigidity; values free rhythm.' }, watch: { zh: '需要紀律時宜借外在結構幫忙。', en: 'Borrow external structure when discipline is needed.' } },
+      { key: 'sun', score: 3, lean: { zh: '偏水星', en: '→ Mercury' }, note: { zh: '審美柔和細膩。', en: 'Soft, delicate taste.' }, watch: { zh: '表達創意時略欠自信。', en: 'May undersell creative work.' } },
+      { key: 'mercury', score: 3, lean: { zh: '偏太陽', en: '→ Sun' }, note: { zh: '溝通溫和、善傾聽。', en: 'Gentle communicator, good listener.' }, watch: { zh: '太委婉有時意思傳不到位。', en: 'Over-softening can blur the message.' } },
+      { key: 'moon', score: 5, lean: { zh: '偏火星', en: '→ Mars' }, note: { zh: '想像與共情力俱佳。', en: 'Rich imagination and empathy.' }, watch: { zh: '情緒易受環境氣氛影響。', en: 'Mood absorbs surrounding vibes.' } }
+    ],
+    marsPlain: {
+      title: { zh: '柔潤調和型', en: 'Soft & Harmonizing' },
+      desc: { zh: '掌心「火星之野」柔潤平整，象徵壓力下善於轉圜、不硬碰硬。', en: 'A supple Plain of Mars mirrors grace under pressure—bending rather than breaking.' },
+      watch: { zh: '溫馨提示：一直遷就別人也會累，適時說出自己的界線與需要。', en: 'Gentle Reminder: Constant accommodation tires too—voice your boundaries and needs.' }
+    },
+    secondary: [
+      { name: { zh: '火星紋', en: 'Line of Mars' }, status: 'subtle', trad: { zh: '生命線內側見淡淡副紋，傳統視為助力之象。', en: 'Faint inner support line, classically linked to backing.' }, watch: { zh: '有人支持也別忘了照顧自己。', en: 'Support is lovely; still care for yourself.' } },
+      { name: { zh: '金星帶', en: 'Girdle of Venus' }, status: 'clear', trad: { zh: '紋路柔順，代表感受力與審美敏銳。', en: 'Smooth arc suggests keen sensitivity and taste.' }, watch: { zh: '感受太滿時，安排獨處時間沉澱。', en: 'Schedule solo time when feelings overflow.' } },
+      { name: { zh: '梭羅門環', en: 'Ring of Solomon' }, status: 'subtle', trad: { zh: '食指下微現弧痕，具好奇心與洞察潛質。', en: 'Subtle arc hints at curiosity and insight.' }, watch: { zh: '眺望遠景之餘別忘落地小事。', en: 'Stay grounded in daily details.' } },
+      { name: { zh: '土星環', en: 'Ring of Saturn' }, status: 'none', trad: { zh: '未明顯見土星環，行事較少陷入反覆思量。', en: 'Not prominent; less prone to heavy over-analysis.' }, watch: { zh: '維持柔和節奏即可。', en: 'Keep your gentle pace.' } },
+      { name: { zh: '婚姻紋', en: 'Marriage Line' }, status: 'clear', trad: { zh: '小指下紋理柔順，主重視感情與承諾。', en: 'Smooth line reflects heartfelt commitment.' }, watch: { zh: '別因太遷就而忘了自己的喜好。', en: 'Keep your own joys in the picture.' } },
+      { name: { zh: '手頸紋', en: 'Bracelet Lines' }, status: 'clear', trad: { zh: '腕際橫紋連貫柔順，映照日常調度靈活。', en: 'Continuous wrist bracelets mirror flexible daily management.' }, watch: { zh: '若紋路偏斷裂，多半是提醒最近節奏偏趕，宜放慢半拍。', en: 'Broken segments nudge you to ease a rushed schedule.' } },
+      { name: { zh: '直觀紋', en: 'Intuition Line' }, key: 'intuition', status: 'clear', trad: { zh: '沿掌外側弧紋柔順，象徵出色的模式辨識與第一直覺。', en: 'Crescent arc along the outer palm—strong pattern recognition and gut feeling.' }, watch: { zh: '直覺再準，重要決定前也用事實核對一次。', en: 'Verify big hunches with concrete facts.' } },
+      { name: { zh: '放縱紋', en: 'Routine-Sensitivity Line' }, key: 'indulgence', status: 'subtle', trad: { zh: '月丘下方略見微短斜紋，代表對熬夜較敏感。', en: 'Light fragments hint at sensitivity to late nights.' }, watch: { zh: '連續忙碌後記得早點休息。', en: 'Rest early after intense stretches.' } }
+    ],
+    markings: [
+      { id: 'star', name: { zh: '星形', en: 'Star' }, status: 'subtle', loc: { zh: '月丘上緣微現', en: 'Upper Moon Mount' }, desc: { zh: '靈感記號：創意火花與感受容易瞬間放大。', en: 'Spark mark: imagination and feelings flare quickly.' }, watch: { zh: '靈感來得快也容易分心，重要事項先核對細節。', en: 'Sparks can scatter focus—double-check details.' } },
+      { id: 'island', name: { zh: '島形', en: 'Island' }, status: 'subtle', loc: { zh: '感情線中段微現', en: 'Mid Heart Line' }, desc: { zh: '提醒特定時期情緒較容易起伏。', en: 'Gentle cue of occasional emotional waves.' }, watch: { zh: '情緒起伏時先休息，不必急著做決定。', en: 'Rest first; decisions can wait out the wave.' } },
+      { id: 'spot', name: { zh: '斑點', en: 'Spot' }, status: 'none', loc: { zh: '掌面清淨', en: 'Clear surface' }, desc: { zh: '無顯著斑點記號。', en: 'No prominent spot marking noted.' }, watch: { zh: '維持正常作息即可。', en: 'Keep up simple everyday balance.' } },
+      { id: 'cross', name: { zh: '十字形', en: 'Cross' }, status: 'none', loc: { zh: '未見顯著位置', en: 'None notable' }, desc: { zh: '未見明顯十字記號，人際互動偏開放。', en: 'No notable cross—social posture reads open.' }, watch: { zh: '熱情之餘也留一點個人充電空間。', en: 'Protect solo recharge time too.' } },
+      { id: 'triangle', name: { zh: '三角形', en: 'Triangle' }, status: 'present', loc: { zh: '掌心三角庭', en: 'Great Triangle' }, desc: { zh: '傳統視作調和感受與理性的記號。', en: 'Classic emblem of feeling and reason in balance.' }, watch: { zh: '別讓猶豫拖慢已經想清楚的決定。', en: 'Do not let hesitation stall clear decisions.' } },
+      { id: 'grille', name: { zh: '格子形', en: 'Grille' }, status: 'subtle', loc: { zh: '月丘偏側', en: 'Moon Mount' }, desc: { zh: '想像與思緒線條交織豐富。', en: 'Layered, lively imagination.' }, watch: { zh: '睡前易胡思亂想，試著把想法寫下來清空。', en: 'Brain-dump racing thoughts before bed.' } },
+      { id: 'square', name: { zh: '四角形', en: 'Square' }, status: 'present', loc: { zh: '方庭中央', en: 'Center Quad' }, desc: { zh: '正向「護衛・韌性徽章」：計畫臨時轉彎時，具備重新整隊、冷靜應變與彈回節奏的能力。', en: 'Positive “protection & resilience badge”: strong ability to regroup and bounce back when plans shift.' }, watch: { zh: '別因怕變數而遲遲不開始。', en: 'Do not let fear of change delay starting.' } },
+      { id: 'circle', name: { zh: '圓環', en: 'Circle' }, status: 'subtle', loc: { zh: '太陽丘附近微現', en: 'Near Sun Mount' }, desc: { zh: '傳統象徵獨特審美焦點。', en: 'Subtle sign of refined creative focus.' }, watch: { zh: '留意別太執著單一細節而忘了整體。', en: 'Zoom out so details do not stall flow.' } },
+      { id: 'trident', name: { zh: '鋒形／三叉', en: 'Trident' }, status: 'none', loc: { zh: '未見顯著位置', en: 'None notable' }, desc: { zh: '未見明顯三叉記號，作風偏柔和專注。', en: 'No notable trident—style reads gentle and focused.' }, watch: { zh: '保持柔和專注便是優勢。', en: 'Gentle focus remains your ally.' } }
+    ],
+    minor: [
+      { name: { zh: '財運紋', en: 'Wealth Line' }, status: 'mod', trad: { zh: '小指下細紋柔順，主人緣帶財、細水長流。', en: 'Smooth lines favor rapport-based, steady gains.' }, mod: { zh: '自動儲蓄能幫你把流動收入沉澱下來。', en: 'Automatic savings help income settle.' } },
+      { name: { zh: '人緣紋', en: 'Popularity Line' }, status: 'clear', trad: { zh: '月丘旁斜紋柔順，易得喜愛與信任。', en: 'Smooth angled lines reflect warmth and trust.' }, mod: { zh: '親和力讓人願意主動靠近與合作。', en: 'Approachability invites collaboration.' } },
+      { name: { zh: '創作紋', en: 'Creativity Line' }, status: 'clear', trad: { zh: '審美細膩，富藝術感受。', en: 'Delicate taste with artistic sensitivity.' }, mod: { zh: '適合把感受轉化成作品與故事。', en: 'Turning feelings into work suits you.' } },
+      { name: { zh: '健康紋', en: 'Health Line' }, key: 'health', isTransient: true, status: 'subtle', trad: { zh: '屬於「最易生滅之紋」，反映當下節奏而非固定命運；目前較為淺淡，屬相對平穩狀態。', en: 'The most transient line on the palm—reflects current pacing rather than fixed destiny. Currently faint and calm.' }, mod: { zh: '保持規律作息與適度伸展即可（非醫療判斷）。', en: 'Keep steady routines and gentle stretches (non-medical).' } }
+    ],
+    special: [
+      { key: 'simian', name: { zh: '斷掌', en: 'Simian Line' }, status: 'none', desc: { zh: '三大主線各自獨立，感受與理性容易維持平衡。', en: 'Distinct major lines balance feeling and logic.' } },
+      { key: 'triple', name: { zh: '川字掌', en: 'Triple-Line Palm' }, status: 'subtleSp', desc: { zh: '起點略開，暗示具備獨立判斷潛力。', en: 'Slight opening hints at independent thinking.' } },
+      { key: 'phoenix', name: { zh: '鳳眼紋', en: 'Phoenix Eye' }, status: 'present', desc: { zh: '拇指節見橢圓環紋，傳統寓意心思細膩。', en: 'Oval ring on thumb joint, linked to perceptiveness.' } }
+    ]
   }
 };
 
@@ -484,10 +804,89 @@ export const ARCHETYPES = {
 // =========================================================================
 // METRICS-TO-REPORT RULE ENGINE & SAFE VISIBILITY FILTERING
 // =========================================================================
-export function deriveReportFromMetrics(metrics) {
-  let baseKey = 'earth';
-  if (metrics.ratioNum < 0.78 && metrics.edgeNum >= 21) baseKey = 'wood';
-  else if (metrics.contrastNum >= 50 || metrics.warmthNum >= 52) baseKey = 'fire';
+
+// Phase E: five-element classification from real palm proportions.
+// Landmarks are MediaPipe-normalized (x,y in 0..1 of image w/h), so x is
+// scaled by the photo aspect ratio (metrics.ratioNum = w/h) to make
+// distances isotropic. Measurements:
+//   palmLen   = wrist (0) -> middle-finger MCP (9)
+//   palmWid   = index MCP (5) -> pinky MCP (17)
+//   fingerLen = middle finger segment sum 9->10->11->12 (segment sum,
+//               not straight 9->12, so a slightly bent finger still
+//               measures its true length)
+// Ratios: widthRatio = palmWid/palmLen, fingerRatio = fingerLen/palmLen.
+// Typical adult hands: widthRatio ~0.70-0.88, fingerRatio ~0.80-0.95.
+// Cutoffs (engineering judgment, all five types reachable):
+//   long palm   widthRatio <= 0.76 | square palm widthRatio > 0.76
+//   long fingers fingerRatio >= 0.87 | shorter fingers < 0.87
+//   long + long   -> wood, unless very narrow (widthRatio <= 0.70) AND
+//                    strongly warm/high-contrast photo (warmthNum >= 70
+//                    or contrastNum >= 65) -> fire (secondary tiebreak
+//                    only, at much higher thresholds than the old bug)
+//   long + shorter -> water (elongated palm, relatively shorter fingers)
+//   square + long  -> metal (square palm, fingers on the longer side)
+//   square + shorter -> earth if broadest (widthRatio >= 0.85, thick
+//                    square palm), else metal (square, short neat fingers)
+// Returns { key, widthRatio, fingerRatio } or null when landmarks are
+// missing/invalid/implausible (caller then uses the metrics fallback).
+export function classifyPalmShape(landmarks, metrics) {
+  if (!Array.isArray(landmarks) || landmarks.length !== 21) return null;
+  const aspect = metrics && Number.isFinite(metrics.ratioNum) && metrics.ratioNum > 0
+    ? metrics.ratioNum : 1;
+  const pt = (i) => {
+    const p = landmarks[i];
+    if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return null;
+    return { x: p.x * aspect, y: p.y };
+  };
+  const idx = [0, 5, 9, 10, 11, 12, 17];
+  const pts = {};
+  for (const i of idx) { pts[i] = pt(i); if (!pts[i]) return null; }
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const palmLen = dist(pts[0], pts[9]);
+  const palmWid = dist(pts[5], pts[17]);
+  const fingerLen = dist(pts[9], pts[10]) + dist(pts[10], pts[11]) + dist(pts[11], pts[12]);
+  if (!(palmLen > 0.03)) return null; // degenerate / hand too small in frame
+  const widthRatio = palmWid / palmLen;
+  const fingerRatio = fingerLen / palmLen;
+  if (widthRatio < 0.45 || widthRatio > 1.25 || fingerRatio < 0.45 || fingerRatio > 1.35) {
+    return null; // implausible geometry (bad detection) -> fallback
+  }
+  const EPS = 1e-9; // float tolerance so exact-boundary hands classify as documented
+  const longPalm = widthRatio <= 0.76 + EPS;
+  const longFingers = fingerRatio >= 0.87 - EPS;
+  let key;
+  if (longPalm && longFingers) {
+    const warm = metrics && (metrics.warmthNum >= 70 || metrics.contrastNum >= 65);
+    key = (widthRatio <= 0.70 + EPS && warm) ? 'fire' : 'wood';
+  } else if (longPalm) {
+    key = 'water';
+  } else if (longFingers) {
+    key = 'metal';
+  } else {
+    key = widthRatio >= 0.85 - EPS ? 'earth' : 'metal';
+  }
+  return { key, widthRatio, fingerRatio };
+}
+
+// Fallback when no usable landmarks (detection failed / demo metrics):
+// old photo-metrics logic with thresholds raised so normal skin no
+// longer auto-triggers fire. Phase E changes vs the old bug:
+//   wood: ratioNum < 0.78 && edgeNum >= 21  ->  ratioNum < 0.72 && edgeNum >= 26
+//   fire: contrastNum >= 50 || warmthNum >= 52 (either; skin close-ups
+//         almost always passed) -> warmthNum >= 78 && contrastNum >= 62
+//         (both required; a normal skin-tone close-up, warmth ~55-75 /
+//         contrast ~45-60, now lands on earth instead of fire)
+// Metal/water are only reachable via landmark proportions; without a
+// detected hand there is no honest shape signal to separate them.
+function fallbackKeyFromMetrics(metrics) {
+  if (metrics.ratioNum < 0.72 && metrics.edgeNum >= 26) return 'wood';
+  if (metrics.warmthNum >= 78 && metrics.contrastNum >= 62) return 'fire';
+  return 'earth';
+}
+
+export function deriveReportFromMetrics(metrics, landmarks = null) {
+  const shape = classifyPalmShape(landmarks, metrics);
+  const baseKey = shape ? shape.key : fallbackKeyFromMetrics(metrics);
 
   const report = JSON.parse(JSON.stringify(ARCHETYPES[baseKey]));
   report.metrics = { bright: metrics.bright, contrast: metrics.contrast, sat: metrics.sat, ratio: metrics.ratio, edge: metrics.edge };
@@ -519,12 +918,22 @@ export function deriveReportFromMetrics(metrics) {
     clarity: Math.max(48, Math.min(96, line.clarity + clarityBoost))
   }));
 
-  const palmShift = Math.max(-5, Math.min(5, Math.round((metrics.ratioNum - 0.8) * 14)));
-  report.palmPct = Math.max(45, Math.min(62, report.palmPct + palmShift));
+  if (shape) {
+    // Real proportions: palm share of palm+middle-finger length.
+    report.palmPct = Math.max(42, Math.min(65,
+      Math.round(100 / (1 + shape.fingerRatio))));
+  } else {
+    const palmShift = Math.max(-5, Math.min(5, Math.round((metrics.ratioNum - 0.8) * 14)));
+    report.palmPct = Math.max(45, Math.min(62, report.palmPct + palmShift));
+  }
   report.fingerPct = 100 - report.palmPct;
 
-  // For softer/lower-contrast photos, strictly omit marginal secondary lines & markings
-  if (metrics.edgeNum < 18 || metrics.contrastNum < 36) {
+  // For softer/lower-contrast photos, strictly omit marginal secondary lines & markings.
+  // Phase E audit: old thresholds (edge<18 || contrast<36) fired on ~57% of
+  // typical palm photos (72% warm indoor) and the high-texture branch below
+  // (edge>=24 && contrast>=48) on only ~6% (1% warm indoor) — effectively
+  // near-unreachable. Thresholds rebalanced so all three bands occur.
+  if (metrics.edgeNum < 15 || metrics.contrastNum < 33) {
     report.markings = report.markings.map((m, idx) =>
       (m.status === 'present' && idx % 2 === 1) ? { ...m, status: 'subtle' } : m
     );
@@ -532,7 +941,7 @@ export function deriveReportFromMetrics(metrics) {
       (sec.status === 'clear' && idx > 2) ? { ...sec, status: 'subtle' } : sec
     );
     report.minor = report.minor.map(mn => mn.key === 'health' ? { ...mn, status: 'subtle' } : mn);
-  } else if (metrics.edgeNum >= 24 && metrics.contrastNum >= 48) {
+  } else if (metrics.edgeNum >= 22 && metrics.contrastNum >= 46) {
     // High texture/contrast photo surfaces the transient Health Line pacing cue
     report.minor = report.minor.map(mn => mn.key === 'health' ? {
       ...mn,
