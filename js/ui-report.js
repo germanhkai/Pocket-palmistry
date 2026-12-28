@@ -139,11 +139,32 @@ export function createReportUI({ state, $, $$, T, L, cautionHtml, showToast, bui
     $('#m1-caution').innerHTML = `<span class="caution-icon" aria-hidden="true">⚠</span><div><strong>${t.cautionLabel}</strong>${L(r.m1Caution)}</div>`;
 
     // Module 2: Detailed Line Anatomy + Watch-out
-    $('#major-lines-container').innerHTML = r.major.map((line, i) => {
+    // Phase F: measured texture summary + per-line measured grades/copy
+    // when photo line analysis ran; demo reports render unchanged.
+    const textureHtml = r.texture ? `
+      <div class="minor-item">
+        <div class="minor-head">
+          <div class="minor-title">${t.textureTitle}</div>
+          <span class="status-badge badge-clear">${t.measuredTag}</span>
+        </div>
+        <p class="copy-text" style="font-size:12.5px;">${L(r.texture.text)}</p>
+      </div>` : '';
+    $('#major-lines-container').innerHTML = textureHtml + r.major.map((line, i) => {
       const isOpen = state.openAnat.has(i);
+      const m = line.measured;
+      const measuredHtml = m ? `
+          <div class="measured-badges">
+            <span class="status-badge badge-clear">${t.measuredTag}</span>
+            <span class="status-badge badge-lean">${t.measuredGrades.depth[m.depthGrade]}</span>
+            <span class="status-badge badge-lean">${t.measuredGrades.length[m.lengthGrade]}</span>
+            <span class="status-badge badge-lean">${t.measuredGrades.direction[m.direction]}</span>
+            <span class="status-badge badge-lean">${t.measuredGrades.completeness[m.completeness]}</span>
+          </div>
+          <p class="copy-text" style="font-size:12.6px;">${L(line.measuredText)}</p>` : '';
       return `
         <div class="line-card">
           <div class="line-name"><span class="line-swatch" style="background:${line.color};"></span><span>${L(line.name)}</span></div>
+          ${measuredHtml}
           <div class="meters-grid">
             <div class="meter-item"><div class="meter-label"><span>${t.meterLen}</span><strong>${line.length}</strong></div><div class="meter-track"><div class="meter-fill" style="width:${line.length}%;background:${line.color};"></div></div></div>
             <div class="meter-item"><div class="meter-label"><span>${t.meterDepth}</span><strong>${line.depth}</strong></div><div class="meter-track"><div class="meter-fill" style="width:${line.depth}%;background:${line.color};"></div></div></div>
@@ -400,8 +421,9 @@ export function createReportUI({ state, $, $$, T, L, cautionHtml, showToast, bui
       `【${t.m2Title}】`
     ];
 
+    if (r.texture) lines.push(`- ${t.textureTitle} [${t.measuredTag}]: ${L(r.texture.text)}`);
     r.major.forEach(l => {
-      lines.push(`- ${L(l.name)} (${l.length}/${l.depth}/${l.clarity}): ${L(l.mod)} | ${t.cautionLabel}${L(l.watch)}`);
+      lines.push(`- ${L(l.name)} (${l.length}/${l.depth}/${l.clarity}): ${l.measuredText ? L(l.measuredText) + ' ' : ''}${L(l.mod)} | ${t.cautionLabel}${L(l.watch)}`);
     });
 
     lines.push('', `【${t.m4Title}】`);

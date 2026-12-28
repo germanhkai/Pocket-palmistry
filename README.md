@@ -1,6 +1,6 @@
-# Pocket Palmistry (傳統中式掌相 AI 分析) — Phase D Modular Web App
+# Pocket Palmistry (傳統中式掌相 AI 分析) — Phase F Modular Web App
 
-100% browser-local, zero-cost, privacy-first traditional Chinese palmistry web app modularized into native ES Modules (Phase A), with MediaPipe hand-landmark detection (Phase B), palm perspective rectification (Phase C), and mount-region sampling scores (Phase D).
+100% browser-local, zero-cost, privacy-first traditional Chinese palmistry web app modularized into native ES Modules (Phase A), with MediaPipe hand-landmark detection (Phase B), palm perspective rectification (Phase C), and mount-region sampling scores (Phase D), five-element landmark classification (Phase E), and measured palm-line / marking / texture analysis (Phase F).
 
 ## Structure
 
@@ -13,6 +13,8 @@
 - `js/perspective-rectification.js` — Phase C palm ROI crop + homography rectification from Phase B landmarks (local Canvas only, no extra library); warps the palm into canonical SVG overlay space and anchors mount/quadrangle marks to mapped landmarks; missing/degenerate landmarks fall back silently to the original photo + schematic coordinates
 - `js/svg-overlay.js` — 4-layer interactive SVG palm overlay (Major Lines, Mounts, Quadrangle/Triangle, Special/Secondary Lines)
 - `js/ui-report.js` — Report card renderer, empty-tab auto-hiding, single-language clipboard export
+- `js/palm-lines.js` — Phase F detailed line analysis: local-contrast dark-line response on the rectified image, corridor tracing for life/head/heart/fate/sun/marriage/health lines (presence, depth, length, direction, start/end zones, breaks, forks), fine-marking scan per mount (cross/star/island/grille/triangle), overall texture grading; detected-only reporting, undetected items hidden, silent fallback to archetype copy
+- `tests/` — synthetic unit tests (`phase-f.test.mjs`) and DOM-flow tests (`dom-flow.test.mjs`), run with Node
 - `js/app.js` — State management, event bindings, scanning flow, and module wiring
 - `.gitignore` — Excludes `*.pdf` (no reference PDFs committed)
 

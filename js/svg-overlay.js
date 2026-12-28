@@ -84,12 +84,30 @@ export function buildPalmSvg({ mode = 'report', report, layers = { major: true, 
   const headPath = hasSimian ? 'M84 176 C116 178 148 178 175 180' : (hasTriple ? 'M88 174 C118 182 142 198 166 214' : 'M85 178 C115 186 140 202 165 218');
   const heartPath = hasSimian ? '' : 'M173 169 C149 162 125 157 98 148';
 
+  // Phase F: measured line paths (normalized rectified coords) replace
+  // the schematic paths for detected lines; undetected main lines are
+  // not drawn as if seen. Auxiliary measured paths join the special
+  // layer; detected markings get a marker at their measured position.
+  const measured = report && report.lineAnalysis ? report.lineAnalysis : null;
+  const pathD = (pts) => pts && pts.length > 1
+    ? 'M' + pts.map(p => `${(p.x * 260).toFixed(1)} ${(p.y * 320).toFixed(1)}`).join(' L')
+    : '';
+  const mLife = measured ? pathD(measured.paths.life) : '';
+  const mHead = measured ? pathD(measured.paths.head) : '';
+  const mHeart = measured ? pathD(measured.paths.heart) : '';
+  const mFate = measured ? pathD(measured.paths.fate) : '';
+
   const majorMarkup = layers.major ? `
     <g>
-      <path class="${drawCls}" d="${lifePath}" stroke="#B23A2E" stroke-width="3.2" stroke-linecap="round" fill="none" style="cursor:pointer;" data-info="${t.lineTags.life}" />
+      ${measured
+        ? `${mLife ? `<path class="${drawCls}" d="${mLife}" stroke="#B23A2E" stroke-width="3.2" stroke-linecap="round" fill="none" style="cursor:pointer;" data-info="${t.lineTags.life}" />` : ''}
+      ${mHead ? `<path class="${drawCls} d2" d="${mHead}" stroke="#3E6B5B" stroke-width="3" stroke-linecap="round" fill="none" style="cursor:pointer;" data-info="${t.lineTags.head}" />` : ''}
+      ${mHeart ? `<path class="${drawCls} d3" d="${mHeart}" stroke="#C29B52" stroke-width="3" stroke-linecap="round" fill="none" style="cursor:pointer;" data-info="${t.lineTags.heart}" />` : ''}
+      ${mFate ? `<path class="${drawCls} d4" d="${mFate}" stroke="#8C6D3F" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.85" fill="none" style="cursor:pointer;" data-info="${t.lineTags.fate}" />` : ''}`
+        : `<path class="${drawCls}" d="${lifePath}" stroke="#B23A2E" stroke-width="3.2" stroke-linecap="round" fill="none" style="cursor:pointer;" data-info="${t.lineTags.life}" />
       <path class="${drawCls} d2" d="${headPath}" stroke="#3E6B5B" stroke-width="3" stroke-linecap="round" fill="none" style="cursor:pointer;" data-info="${hasSimian ? t.lineTags.simian : t.lineTags.head}" />
       ${heartPath ? `<path class="${drawCls} d3" d="${heartPath}" stroke="#C29B52" stroke-width="3" stroke-linecap="round" fill="none" style="cursor:pointer;" data-info="${t.lineTags.heart}" />` : ''}
-      <path class="${drawCls} d4" d="M128 272 C128 232 128 194 129 156" stroke="#8C6D3F" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.72" fill="none" style="cursor:pointer;" data-info="${t.lineTags.fate}" />
+      <path class="${drawCls} d4" d="M128 272 C128 232 128 194 129 156" stroke="#8C6D3F" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.72" fill="none" style="cursor:pointer;" data-info="${t.lineTags.fate}" />`}
     </g>
   ` : '';
 
@@ -105,6 +123,15 @@ export function buildPalmSvg({ mode = 'report', report, layers = { major: true, 
       ${hasIntuition ? `<path d="M168 172 Q182 212 162 252" stroke="#3E6B5B" stroke-width="1.8" stroke-dasharray="3 2" fill="none" opacity="0.88" style="cursor:pointer;" data-info="${t.lineTags.intuition}" />` : ''}
       ${hasHealth ? `<path d="M116 266 Q135 232 146 210 T166 168" stroke="#9A7228" stroke-width="1.6" stroke-dasharray="4 3" fill="none" opacity="0.86" style="cursor:pointer;" data-info="${t.lineTags.health}" />` : ''}
       ${hasIndulgence ? `<g stroke="#B23A2E" stroke-width="1.4" opacity="0.72" style="cursor:pointer;" data-info="${t.lineTags.indulgence}"><line x1="149" y1="262" x2="164" y2="258" /><line x1="147" y1="268" x2="161" y2="265" /></g>` : ''}
+      ${measured ? `
+      ${pathD(measured.paths.sun) ? `<path d="${pathD(measured.paths.sun)}" stroke="#B8860B" stroke-width="1.6" stroke-dasharray="3 2" fill="none" opacity="0.9" style="cursor:pointer;" data-info="${t.lineTags.sun || 'Sun Line'}" />` : ''}
+      ${pathD(measured.paths.marriage) ? `<path d="${pathD(measured.paths.marriage)}" stroke="#A0522D" stroke-width="1.8" fill="none" opacity="0.9" style="cursor:pointer;" data-info="${t.lineTags.marriage || 'Marriage Line'}" />` : ''}
+      ${pathD(measured.paths.health) ? `<path d="${pathD(measured.paths.health)}" stroke="#9A7228" stroke-width="1.6" stroke-dasharray="4 3" fill="none" opacity="0.9" style="cursor:pointer;" data-info="${t.lineTags.health}" />` : ''}
+      ${(measured.markings || []).map(mk => `
+        <g style="cursor:pointer;" data-info="${t.lineTags[mk.id] || mk.id}">
+          <circle cx="${(mk.x * 260).toFixed(1)}" cy="${(mk.y * 320).toFixed(1)}" r="8" fill="rgba(178,58,46,0.18)" stroke="#B23A2E" stroke-width="1.4" />
+          <text x="${(mk.x * 260).toFixed(1)}" y="${(mk.y * 320 + 3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#B23A2E">${{ cross: '✚', star: '✦', island: '◎', grille: '▦', triangle: '△' }[mk.id] || '•'}</text>
+        </g>`).join('')}` : ''}
     </g>
   ` : '';
 

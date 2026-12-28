@@ -113,10 +113,20 @@ export const I18N = {
     lineTags: {
       life: '生命線', head: '智慧線', heart: '感情線', fate: '事業線',
       quad: '方庭（感情與智慧線之間）', tri: '三角庭（生命、智慧與事業線圍合）',
-      simian: '斷掌', triple: '川字掌特徵', phoenix: '鳳眼紋', intuition: '直觀紋・模式辨識與靈感直覺', health: '健康紋（最易生滅）・當下精力與節奏提示', indulgence: '放縱紋・作息與螢幕疲勞敏感紋', fullness: '飽滿度'
+      simian: '斷掌', triple: '川字掌特徵', phoenix: '鳳眼紋', intuition: '直觀紋・模式辨識與靈感直覺', health: '健康紋（最易生滅）・當下精力與節奏提示', indulgence: '放縱紋・作息與螢幕疲勞敏感紋', fullness: '飽滿度',
+      sun: '太陽線（相片實測）', marriage: '婚姻紋（相片實測）',
+      cross: '十字紋（相片實測）', star: '星紋（相片實測）', island: '島紋（相片實測）', grille: '格紋（相片實測）', triangle: '三角紋（相片實測）'
     },
     statusMap: { clear: '明顯', mod: '適中', subtle: '淺淡', present: '明顯', none: '未見', subtleSp: '微現' },
-    copyPrefix: '白話：'
+    copyPrefix: '白話：',
+    measuredTag: '相片實測',
+    textureTitle: '掌紋整體紋理',
+    measuredGrades: {
+      depth: { deep: '深淺：深', moderate: '深淺：適中', shallow: '深淺：淺', faint: '深淺：未偵測' },
+      length: { long: '長度：修長', medium: '長度：適中', short: '長度：偏短' },
+      direction: { rising: '走向：上揚', falling: '走向：下垂', flat: '走向：平直', 'arc-wide': '弧度：寬廣', 'arc-narrow': '弧度：收窄', 'lean-index': '走向：偏食指側', 'lean-pinky': '走向：偏小指側' },
+      completeness: { continuous: '完整：連貫', breaks: '完整：有斷點', forks: '完整：有分叉', 'breaks-forks': '完整：斷點＋分叉', faint: '完整：淺淡' }
+    }
   },
   en: {
     docTitle: 'Traditional Chinese Palmistry AI',
@@ -228,10 +238,20 @@ export const I18N = {
     lineTags: {
       life: 'Life Line', head: 'Head Line', heart: 'Heart Line', fate: 'Fate Line',
       quad: 'Quadrangle (Heart–Head space)', tri: 'Great Triangle (center)',
-      simian: 'Simian Line', triple: 'Triple-Line Opening', phoenix: 'Phoenix Eye', intuition: 'Intuition Line · Pattern recognition & gut feel', health: 'Health Line (transient) · Energy & daily pacing cue', indulgence: 'Routine-Sensitivity Line · Late-night & screen fatigue cue', fullness: 'Fullness'
+      simian: 'Simian Line', triple: 'Triple-Line Opening', phoenix: 'Phoenix Eye', intuition: 'Intuition Line · Pattern recognition & gut feel', health: 'Health Line (transient) · Energy & daily pacing cue', indulgence: 'Routine-Sensitivity Line · Late-night & screen fatigue cue', fullness: 'Fullness',
+      sun: 'Sun Line (photo-measured)', marriage: 'Marriage Line (photo-measured)',
+      cross: 'Cross (photo-measured)', star: 'Star (photo-measured)', island: 'Island (photo-measured)', grille: 'Grille (photo-measured)', triangle: 'Triangle (photo-measured)'
     },
     statusMap: { clear: 'Clear', mod: 'Moderate', subtle: 'Subtle', present: 'Present', none: 'Not Detected', subtleSp: 'Subtle' },
-    copyPrefix: 'Modern: '
+    copyPrefix: 'Modern: ',
+    measuredTag: 'Photo-measured',
+    textureTitle: 'Overall Palm Texture',
+    measuredGrades: {
+      depth: { deep: 'Depth: deep', moderate: 'Depth: moderate', shallow: 'Depth: shallow', faint: 'Depth: not detected' },
+      length: { long: 'Length: long', medium: 'Length: medium', short: 'Length: short' },
+      direction: { rising: 'Direction: rising', falling: 'Direction: drooping', flat: 'Direction: straight', 'arc-wide': 'Arc: wide', 'arc-narrow': 'Arc: narrow', 'lean-index': 'Direction: index-leaning', 'lean-pinky': 'Direction: pinky-leaning' },
+      completeness: { continuous: 'Form: continuous', breaks: 'Form: break', forks: 'Form: fork', 'breaks-forks': 'Form: break + fork', faint: 'Form: faint' }
+    }
   }
 };
 

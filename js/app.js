@@ -1,6 +1,7 @@
 import { I18N, loadSavedLang, saveLang, getText, pickLang } from './i18n.js';
 import { ARCHETYPES, deriveReportFromMetrics } from './rules-engine.js';
 import { analyzeImageLocally, sampleMountScoresFromCanvas, applyMountScores } from './canvas-metrics.js';
+import { analyzePalmLinesFromCanvas, applyLineAnalysis } from './palm-lines.js';
 import { detectHandLandmarks } from './mediapipe-landmarks.js';
 import { rectifyPalmPerspective } from './perspective-rectification.js';
 import { buildPalmSvg } from './svg-overlay.js';
@@ -33,6 +34,7 @@ const state = {
   rectifiedPhotoDataUrl: null, // Phase C warped palm image; null = original photo
   rectifiedLandmarks: null, // Phase C landmarks in rectified-image coords
   mountScoreSource: null, // Phase D: 'rectified-sampling' or null = demo scores
+  lineAnalysisSource: null, // Phase F: 'rectified-line-analysis' or null
   openAnat: new Set([0]),
   openGuide: new Set([0]),
   selectedMarkId: 'triangle'
@@ -280,6 +282,7 @@ function handleFileSelected(file) {
       state.rectifiedPhotoDataUrl = null;
       state.rectifiedLandmarks = null;
       state.mountScoreSource = null;
+      state.lineAnalysisSource = null;
       startScanning();
       // Phase B: local landmark detection runs alongside scanning and never
       // blocks or alters the report. Failure silently keeps Canvas mode.
@@ -316,8 +319,15 @@ function handleFileSelected(file) {
               const applied = sampled && state.currentReport &&
                 applyMountScores(state.currentReport, sampled.scores);
               if (applied) state.mountScoreSource = sampled.source;
+              // Phase F: measure actual palm lines / markings / texture
+              // on the rectified image. Failure silently keeps the
+              // archetype report; detected-only items are wired inside.
+              const lineAnalysis = analyzePalmLinesFromCanvas(rect.canvas, rect.landmarks);
+              const linesApplied = lineAnalysis && state.currentReport &&
+                applyLineAnalysis(state.currentReport, lineAnalysis);
+              if (linesApplied) state.lineAnalysisSource = lineAnalysis.source;
               if (state.currentReport && state.sourceType === 'photo') {
-                if (applied) renderReport();
+                if (applied || linesApplied) renderReport();
                 else renderAnnotatedOverlay();
               }
             } catch (e) { /* keep original photo + demo scores */ }
@@ -345,6 +355,7 @@ $('#btn-try-demo').addEventListener('click', () => {
   state.rectifiedPhotoDataUrl = null;
   state.rectifiedLandmarks = null;
   state.mountScoreSource = null;
+  state.lineAnalysisSource = null;
   startScanning();
 });
 
